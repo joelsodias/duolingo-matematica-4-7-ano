@@ -1,3 +1,5 @@
+from sqlalchemy import Column, Integer
+
 from app.database import Base
 
 
@@ -6,7 +8,9 @@ class AnoEscolar(Base):
 
     Task 2: preencher colunas e relacionamentos.
     """
-    pass
+
+    __tablename__ = "ano_escolar"
+    id = Column(Integer, primary_key=True, index=True)
 
 
 class Topico(Base):
@@ -14,7 +18,9 @@ class Topico(Base):
 
     Task 2: preencher colunas e relacionamentos.
     """
-    pass
+
+    __tablename__ = "topico"
+    id = Column(Integer, primary_key=True, index=True)
 
 
 class Licao(Base):
@@ -22,7 +28,9 @@ class Licao(Base):
 
     Task 2: preencher colunas e relacionamentos.
     """
-    pass
+
+    __tablename__ = "licao"
+    id = Column(Integer, primary_key=True, index=True)
 
 
 class Exercicio(Base):
@@ -30,7 +38,9 @@ class Exercicio(Base):
 
     Task 2: preencher colunas e relacionamentos.
     """
-    pass
+
+    __tablename__ = "exercicio"
+    id = Column(Integer, primary_key=True, index=True)
 
 
 class Tentativa(Base):
@@ -38,7 +48,9 @@ class Tentativa(Base):
 
     Task 2: preencher colunas e relacionamentos.
     """
-    pass
+
+    __tablename__ = "tentativa"
+    id = Column(Integer, primary_key=True, index=True)
 
 
 class Andamento(Base):
@@ -46,4 +58,6 @@ class Andamento(Base):
 
     Task 2: preencher colunas e relacionamentos.
     """
-    pass
+
+    __tablename__ = "andamento"
+    id = Column(Integer, primary_key=True, index=True)

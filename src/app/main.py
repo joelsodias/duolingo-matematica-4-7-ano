@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.api.endpoints import attempts, content, ia
-from app.database import Base, engine
+from app.database import Base, engine, SessionLocal
 
 app = FastAPI(title="Duolingo Matemática — 4º ao 7º ano")
 
@@ -44,6 +44,10 @@ def startup():
     try:
         from app.seed import seed_conteudos  # type: ignore
 
-        seed_conteudos()
+        db = SessionLocal()
+        try:
+            seed_conteudos(db)
+        finally:
+            db.close()
     except Exception:
         pass
