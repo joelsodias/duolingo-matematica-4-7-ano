@@ -1,0 +1,48 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 24px;
+  color: #1f2937;
+}
+
+header h1 {
+  margin: 0 0 4px 0;
+  font-size: 32px;
+}
+
+header p {
+  margin: 0 0 24px 0;
+  color: #6b7280;
+}
+
+section {
+  margin-bottom: 32px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.ok {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.erro {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
