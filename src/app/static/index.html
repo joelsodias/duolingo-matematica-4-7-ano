@@ -8,21 +8,111 @@
 </head>
 <body>
 <header>
-<h1>Duolingo Matemática</h1>
-<p>4º ao 7º ano — currículo MEC</p>
+  <h1>Duolingo Matemática</h1>
+  <p>4º ao 7º ano — currículo MEC</p>
+  <div class="linha-config">
+    <label for="api-base-url">API:</label>
+    <input type="text" id="api-base-url" placeholder="http://localhost:8000">
+    <button id="salvar-api-base">Salvar</button>
+    <span id="api-base-atual" class="muted"></span>
+  </div>
 </header>
 
 <main>
-<section id="status">
-<h2>Sistema</h2>
-<p id="status-texto">Verificando servidor…</p>
-<p id="status-detalhe" class="muted"></p>
-</section>
+  <section id="status">
+    <h2>Sistema</h2>
+    <p id="status-texto">Verificando servidor…</p>
+    <p id="status-detalhe" class="muted"></p>
+  </section>
 
-<section id="api">
-<h2>API</h2>
-<p><a href="/api/content/">Conteúdo</a> | <a href="/docs">Docs (Swagger)</a></p>
-</section>
+  <section id="api">
+    <h2>API</h2>
+    <p><a href="/api/content/">Conteúdo</a> | <a href="/docs">Docs (Swagger)</a></p>
+  </section>
+
+  <!-- Tela: lista de anos -->
+  <section id="tela-anos" class="tela hidden">
+    <h2>Escolha o ano escolar</h2>
+    <p id="anos-vazio" class="muted hidden">Nenhum ano encontrado.</p>
+    <div id="lista-anos"></div>
+    <button id="btn-recarregar-anos" class="secundario">Recarregar lista</button>
+  </section>
+
+  <!-- Tela: lista de tópicos -->
+  <section id="tela-topicos" class="tela hidden">
+    <div class="cabecalho-tela">
+      <button id="btn-voltar-anos" class="voltar">← Voltar aos anos</button>
+      <h2 id="topicos-titulo">Tópicos</h2>
+    </div>
+    <p id="topicos-vazio" class="muted hidden">Nenhum tópico encontrado.</p>
+    <div id="lista-topicos"></div>
+  </section>
+
+  <!-- Tela: lista de lições -->
+  <section id="tela-licoes" class="tela hidden">
+    <div class="cabecalho-tela">
+      <button id="btn-voltar-topicos" class="voltar">← Voltar aos tópicos</button>
+      <h2 id="licoes-titulo">Lições</h2>
+    </div>
+    <p id="licoes-vazio" class="muted hidden">Nenhuma lição encontrada.</p>
+    <div id="lista-licoes"></div>
+  </section>
+
+  <!-- Tela: lista de exercícios da lição -->
+  <section id="tela-exercicios" class="tela hidden">
+    <div class="cabecalho-tela">
+      <button id="btn-voltar-licoes" class="voltar">← Voltar às lições</button>
+      <h2 id="exercicios-titulo">Exercícios</h2>
+    </div>
+    <p id="exercicios-vazio" class="muted hidden">Nenhum exercício encontrado.</p>
+    <div id="lista-exercicios"></div>
+  </section>
+
+  <!-- Tela: exercício (enunciado + resposta + upload + feedback) -->
+  <section id="tela-exercicio" class="tela hidden">
+    <div class="cabecalho-tela">
+      <button id="btn-voltar-exercicios" class="voltar">← Voltar aos exercícios</button>
+      <h2 id="exercicio-titulo">Exercício</h2>
+    </div>
+    <div id="erro-exercicio" class="erro-texto hidden"></div>
+    <div id="exercicio-conteudo" class="cartao-exercicio hidden">
+      <div class="linha-tipo">
+        <span id="exercicio-tipo" class="rotulo-tipo"></span>
+      </div>
+      <h3 id="exercicio-enunciado"></h3>
+      <button id="btn-mostra-dica" class="secundario">Mostrar dica</button>
+      <p id="exercicio-dica" class="dica hidden"></p>
+      <form id="form-resposta">
+        <label for="resposta-aluno">Sua resposta</label>
+        <input type="text" id="resposta-aluno" name="resposta" placeholder="Digite sua resposta aqui" autocomplete="off">
+        <label class="linha-imagem">
+          <span>Imagem da resolução (opcional)</span>
+          <input type="file" id="imagem-exercicio" accept="image/*">
+          <span id="imagem-nome" class="muted"></span>
+          <img id="imagem-preview" class="preview hidden">
+        </label>
+        <button type="submit" id="btn-enviar" class="primario">Enviar</button>
+      </form>
+      <div id="feedback-exercicio" class="feedback hidden"></div>
+      <div id="acoes-exercicio" class="acoes hidden">
+        <button id="btn-proximo-exercicio" class="sucesso">Próximo exercício</button>
+        <button id="btn-voltar-exercicio-apos" class="secundario">Voltar aos exercícios</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tela: feedback (resultado + explicação da matéria se erro) -->
+  <section id="tela-feedback" class="tela hidden">
+    <div class="cartao-feedback" id="cartao-feedback">
+      <h2 id="feedback-titulo"></h2>
+      <p id="feedback-mensagem"></p>
+      <p id="feedback-explicacao" class="muted"></p>
+      <div class="acoes-feedback">
+        <button id="btn-proximo-exercicio-feedback" class="sucesso">Próximo exercício</button>
+        <button id="btn-voltar-feedback" class="secundario">Voltar aos exercícios</button>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script src="js/app.js"></script>
