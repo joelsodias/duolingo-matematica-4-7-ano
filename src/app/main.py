@@ -26,10 +26,17 @@ def health():
 # Rotas da API em /api (implementadas parcialmente; preenchidas nas tarefas seguintes)
 app.include_router(content.router, prefix="/api/content")
 app.include_router(attempts.router, prefix="/api/attempts")
+# Alias do caminho chamado pelo frontend (Task 4) e usado nos testes (Task 5).
+app.include_router(attempts.router, prefix="/api/tentativas")
 app.include_router(ia.router, prefix="/api/ia")
 
+# Arquivos de imagem enviados pelos alunos via POST /api/upload.
+uploads_dir = Path(__file__).resolve().parents[2] / "uploads"
+uploads_dir.mkdir(exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=str(uploads_dir)), name="uploads")
+
 # Frontend (HTML/JS puro) servido a partir de / — montado por último para não
-# sobrepor as rotas de API e de health.
+# sobrepor as rotas de API, de upload e de health.
 app.mount(
     "/",
     StaticFiles(directory=str(Path(__file__).resolve().parent / "static"), html=True),

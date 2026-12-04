@@ -42,3 +42,93 @@ def remove(db: Session, model: ModelType, id: Any) -> Optional[Any]:
     db.delete(obj)
     db.commit()
     return obj
+
+
+# ---------------------------------------------------------------------------
+# Task 5: tentativas e andamento
+# ---------------------------------------------------------------------------
+
+def criar_tentativa(
+    db: Session,
+    exercicio_id: int,
+    aluno_id: str,
+    resposta_aluno: str,
+    imagem_url: Optional[str] = None,
+    correto: Optional[bool] = None,
+    feedback_ia: Optional[str] = None,
+    explicacao_materia: Optional[str] = None,
+) -> Any:
+    from app.models import Tentativa
+
+    tentativa = Tentativa(
+        exercicio_id=exercicio_id,
+        aluno_id=aluno_id,
+        resposta_aluno=resposta_aluno,
+        imagem_url=imagem_url,
+        correto=correto,
+        feedback_ia=feedback_ia,
+        explicacao_materia=explicacao_materia,
+    )
+    db.add(tentativa)
+    db.commit()
+    db.refresh(tentativa)
+    return tentativa
+
+
+def atualizar_andamento(
+    db: Session, aluno_id: str, licao_id: int, acertou: bool
+) -> Any:
+    from app.models import Andamento, Exercicio, Tentativa
+
+    andamento = (
+        db.query(Andamento)
+        .filter_by(aluno_id=aluno_id, licao_id=licao_id)
+        .first()
+    )
+    if andamento is None:
+        andamento = Andamento(
+            aluno_id=aluno_id,
+            licao_id=licao_id,
+            exercicios_feitos=0,
+            acertos=0,
+            concluido=False,
+        )
+        db.add(andamento)
+
+    andamento.exercicios_feitos += 1
+    if acertou:
+        andamento.acertos += 1
+
+    # A lição está concluída quando todos os exercícios dela têm pelo menos
+    # uma resposta correta do aluno.
+    ids_da_licao = [
+        row[0]
+        for row in db.query(Exercicio.id).filter(Exercicio.licao_id == licao_id).all()
+    ]
+    if ids_da_licao:
+        exercicios_corretos = {
+            row[0]
+            for row in db.query(Tentativa.exercicio_id)
+            .filter(Tentativa.aluno_id == aluno_id, Tentativa.correto == True)  # noqa: E712
+            .distinct()
+            .all()
+        }
+        andamento.concluido = set(ids_da_licao).issubset(exercicios_corretos)
+    else:
+        andamento.concluido = False
+
+    db.add(andamento)
+    db.commit()
+    db.refresh(andamento)
+    return andamento
+
+
+def listar_tentativas_por_aluno(db: Session, aluno_id: str = "default") -> List[Any]:
+    from app.models import Tentativa
+
+    return (
+        db.query(Tentativa)
+        .filter(Tentativa.aluno_id == aluno_id)
+        .order_by(Tentativa.data.desc())
+        .all()
+    )

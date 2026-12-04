@@ -110,3 +110,20 @@ class AndamentoOut(BaseModel):
     acertos: int = 0
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class TentativaResultado(BaseModel):
+    """Retorno de POST /api/tentativas (submissão de resposta)."""
+
+    id: int
+    exercicio_id: int
+    aluno_id: str
+    resposta_aluno: str
+    imagem_url: Optional[str] = None
+    correto: Optional[bool] = None
+    feedback: str
+    feedback_ia: Optional[str] = None
+    explicacao_materia: Optional[str] = None
+    data: Optional[datetime] = None
+
+    model_config = ConfigDict(from_attributes=True)
