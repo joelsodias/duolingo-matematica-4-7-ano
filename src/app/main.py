@@ -35,6 +35,8 @@ app.include_router(attempts.router, prefix="/api/tentativas")
 app.include_router(attempts.upload_router, prefix="/api")
 app.include_router(attempts.upload_router, prefix="/api/tentativas")
 app.include_router(ia.router, prefix="/api/ia")
+# Painel de andamento (Task 7): resumo do aluno e andamento por lição.
+app.include_router(attempts.andamento_router, prefix="/api/andamento")
 
 # Arquivos de imagem enviados pelos alunos via POST /api/upload.
 uploads_dir = Path(__file__).resolve().parents[2] / "uploads"

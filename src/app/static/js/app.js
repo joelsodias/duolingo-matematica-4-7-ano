@@ -71,7 +71,22 @@
     apiBaseUrl: document.getElementById("api-base-url"),
     salvarApiBase: document.getElementById("salvar-api-base"),
     apiBaseAtual: document.getElementById("api-base-atual"),
-    btnRecarregarAnos: document.getElementById("btn-recarregar-anos")
+    btnRecarregarAnos: document.getElementById("btn-recarregar-anos"),
+    // Painel de andamento (Task 7)
+    btnAbrirPainel: document.getElementById("btn-abrir-painel"),
+    telaPainel: document.getElementById("tela-painel"),
+    btnVoltarPainel: document.getElementById("btn-voltar-painel"),
+    painelVazio: document.getElementById("painel-vazio"),
+    painelResumo: document.getElementById("painel-resumo"),
+    painelLicoesConcluidas: document.getElementById("painel-licoes-concluidas"),
+    painelTotalExercicios: document.getElementById("painel-total-exercicios"),
+    painelAcertos: document.getElementById("painel-acertos"),
+    painelErros: document.getElementById("painel-erros"),
+    painelPorcentagem: document.getElementById("painel-porcentagem"),
+    painelBarraPreenchimento: document.getElementById("painel-barra-preenchimento"),
+    painelListaAnos: document.getElementById("painel-lista-anos"),
+    painelListaTentativas: document.getElementById("painel-lista-tentativas"),
+    painelTentativasVazio: document.getElementById("painel-tentativas-vazio")
   };
 
   // ------------------------------------------------------------------
@@ -92,7 +107,7 @@
   // ------------------------------------------------------------------
   function esconderTodasTelas() {
     [els.telaAnos, els.telaTopicos, els.telaLicoes, els.telaExercicios,
-     els.telaExercicio, els.telaFeedback].forEach(function (tela) {
+     els.telaExercicio, els.telaFeedback, els.telaPainel].forEach(function (tela) {
       tela.classList.remove("visivel");
       tela.classList.add("hidden");
     });
@@ -436,6 +451,187 @@
   }
 
   // ------------------------------------------------------------------
+  // Painel de andamento e resultados (Task 7)
+  // ------------------------------------------------------------------
+
+  function apiAndamentoUrl(caminho) {
+    return lerApiBaseUrl() + "/api/andamento" + (caminho || "");
+  }
+
+  function apiTentativasUrl(caminho) {
+    return lerApiBaseUrl() + "/api/tentativas" + (caminho || "");
+  }
+
+  async function fetchJson(url) {
+    var resposta = await fetch(url, { cache: "no-store" });
+    if (!resposta.ok) throw new Error("HTTP " + resposta.status + " em " + url);
+    return resposta.json();
+  }
+
+  function escapeHtml(texto) {
+    return String(texto == null ? "" : texto)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatarData(iso) {
+    if (!iso) return "—";
+    try {
+      return new Date(iso).toLocaleString("pt-BR");
+    } catch (e) {
+      return String(iso);
+    }
+  }
+
+  async function carregarEstruturaPainel() {
+    // anos > tópicos > lições, com exercícios e andamento de cada lição.
+    var anos = await fetchJson(apiUrl("/anos"));
+    var exerciciosMap = {};
+    var anosTree = [];
+    for (var i = 0; i < anos.length; i++) {
+      var ano = anos[i];
+      var topicos = await fetchJson(apiUrl("/anos/" + ano.id + "/topicos"));
+      var topicosTree = [];
+      for (var j = 0; j < topicos.length; j++) {
+        var topico = topicos[j];
+        var licoes = await fetchJson(apiUrl("/topicos/" + topico.id + "/licoes"));
+        var licoesNode = [];
+        for (var k = 0; k < licoes.length; k++) {
+          var licao = licoes[k];
+          var resultado = await Promise.all([
+            fetchJson(apiUrl("/licoes/" + licao.id + "/exercicios")),
+            fetchJson(apiAndamentoUrl("/licoes/" + licao.id + "?aluno_id=" + ALUNO_ID))
+          ]);
+          var exercicios = resultado[0];
+          var andamento = resultado[1];
+          exercicios.forEach(function (ex) {
+            exerciciosMap[ex.id] = ex;
+          });
+          licoesNode.push({ licao: licao, exercicios: exercicios, andamento: andamento });
+        }
+        topicosTree.push({ topico: topico, licoes: licoesNode });
+      }
+      anosTree.push({ ano: ano, topicos: topicosTree });
+    }
+    return { anosTree: anosTree, exerciciosMap: exerciciosMap };
+  }
+
+  async function carregarPainel() {
+    esconderErro(els.painelVazio);
+    els.painelResumo.classList.add("hidden");
+    els.painelListaAnos.innerHTML = "<p class='muted'>Carregando…</p>";
+    els.painelListaTentativas.innerHTML = "<p class='muted'>Carregando…</p>";
+    try {
+      var resumo = await fetchJson(apiAndamentoUrl("?aluno_id=" + ALUNO_ID));
+      var estrutura = await carregarEstruturaPainel();
+      var tentativas = await fetchJson(apiTentativasUrl("?aluno_id=" + ALUNO_ID));
+      renderizarPainel(resumo, estrutura.anosTree, estrutura.exerciciosMap, tentativas);
+      els.painelVazio.classList.add("hidden");
+    } catch (erro) {
+      els.painelVazio.textContent = "Não foi possível carregar o painel: " + erro.message;
+      els.painelVazio.classList.remove("hidden");
+      els.painelVazio.classList.remove("muted");
+      els.painelVazio.classList.add("erro");
+    }
+  }
+
+  function renderizarPainel(resumo, anosTree, exerciciosMap, tentativas) {
+    els.painelResumo.classList.remove("hidden");
+
+    var licoesConcluidas = Number(resumo.licoes_concluidas || 0);
+    var totalExercicios = Number(resumo.total_exercicios || 0);
+    var acertos = Number(resumo.acertos || 0);
+    var erros = Number(resumo.erros || 0);
+    var porcentagem = Number(resumo.porcentagem || 0);
+
+    els.painelLicoesConcluidas.textContent = licoesConcluidas;
+    els.painelTotalExercicios.textContent = totalExercicios;
+    els.painelAcertos.textContent = acertos;
+    els.painelErros.textContent = erros;
+    els.painelPorcentagem.textContent = porcentagem.toFixed(0) + "%";
+    els.painelBarraPreenchimento.style.width =
+      Math.min(100, Math.max(0, porcentagem)) + "%";
+
+    // Progresso por ano > tópico > lição.
+    var html = "";
+    anosTree.forEach(function (anoNode) {
+      html += "<div class='ano-bloco'><h4>" + escapeHtml(anoNode.ano.nome) + "</h4>";
+      anoNode.topicos.forEach(function (topicoNode) {
+        html += "<h5 class='topico-bloco'>" + escapeHtml(topicoNode.topico.nome) + "</h5><div class='licoes-bloco'>";
+        topicoNode.licoes.forEach(function (licaoNode) {
+          var a = licaoNode.andamento || {};
+          var feitos = Number(a.exercicios_feitos || 0);
+          var acertosLicao = Number(a.acertos || 0);
+          var errosLicao = feitos - acertosLicao;
+          var concluido = a.concluido === true;
+          var classe = concluido ? "status concluido" : "status pendente";
+          var texto = concluido
+            ? "Concluída"
+            : feitos > 0
+            ? acertosLicao + " acertos · " + errosLicao + " erros"
+            : "Sem tentativas";
+          html +=
+            "<div class='item-licao'>" +
+            "<span class='titulo-licao'>" +
+            escapeHtml(licaoNode.licao.titulo) +
+            "</span>" +
+            "<span class='" +
+            classe +
+            "'>" +
+            texto +
+            "</span>" +
+            "</div>";
+        });
+        html += "</div>";
+      });
+      html += "</div>";
+    });
+    els.painelListaAnos.innerHTML = html ||
+      "<p class='muted'>Sem lições encontradas.</p>";
+
+    // Tentativas recentes com feedback da IA.
+    els.painelListaTentativas.innerHTML = "";
+    if (!tentativas || tentativas.length === 0) {
+      els.painelTentativasVazio.classList.remove("hidden");
+      return;
+    }
+    els.painelTentativasVazio.classList.add("hidden");
+    tentativas.slice(0, 10).forEach(function (t) {
+      var ex = exerciciosMap[t.exercicio_id] || { enunciado: "Exercício #" + t.exercicio_id };
+      var acerto = t.correto === true;
+      var classe = acerto
+        ? "veredito acerto"
+        : t.correto === false
+        ? "veredito erro"
+        : "veredito";
+      var sinal = acerto ? "✓" : t.correto === false ? "✗" : "?";
+      var texto = acerto
+        ? "Acertou"
+        : t.correto === false
+        ? "Errou"
+        : "Sem validação";
+      var feedback = t.feedback_ia || t.explicacao_materia || "";
+      els.painelListaTentativas.innerHTML +=
+        "<div class='item-tentativa'>" +
+        "<div class='conteudo-tentativa'>" +
+        "<div class='enunciado-tentativa'>" +
+        escapeHtml(ex.enunciado) +
+        "</div>" +
+        (feedback
+          ? "<div class='feedback-tentativa'>" + escapeHtml(feedback) + "</div>"
+          : "") +
+        "<div class='data-tentativa'>" +
+        formatarData(t.data) +
+        "</div>" +
+        "</div>" +
+        "<div class='" + classe + "'>" + sinal + " " + texto + "</div>" +
+        "</div>";
+    });
+  }
+
+  // ------------------------------------------------------------------
   // Event listeners
   // ------------------------------------------------------------------
   function inicializar() {
@@ -455,6 +651,16 @@
       carregarExercicios(estado.licao.id); mostrarTela("tela-exercicios");
     });
     els.btnRecarregarAnos.addEventListener("click", carregarAnos);
+
+    // Painel de andamento
+    els.btnAbrirPainel.addEventListener("click", function () {
+      carregarPainel();
+      mostrarTela("tela-painel");
+    });
+    document.getElementById("btn-voltar-painel").addEventListener("click", function () {
+      carregarAnos();
+      mostrarTela("tela-anos");
+    });
 
     // Dica
     els.btnMostraDica.addEventListener("click", function () {

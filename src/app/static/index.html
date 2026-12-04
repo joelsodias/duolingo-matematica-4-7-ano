@@ -10,6 +10,7 @@
 <header>
   <h1>Duolingo Matemática</h1>
   <p>4º ao 7º ano — currículo MEC</p>
+  <button id="btn-abrir-painel" class="primario">Painel de andamento</button>
   <div class="linha-config">
     <label for="api-base-url">API:</label>
     <input type="text" id="api-base-url" placeholder="http://localhost:8000">
@@ -111,6 +112,62 @@
         <button id="btn-proximo-exercicio-feedback" class="sucesso">Próximo exercício</button>
         <button id="btn-voltar-feedback" class="secundario">Voltar aos exercícios</button>
       </div>
+    </div>
+  </section>
+
+  <!-- Tela: painel de andamento e resultados (Task 7) -->
+  <section id="tela-painel" class="tela hidden">
+    <div class="cabecalho-tela">
+      <button id="btn-voltar-painel" class="voltar">← Voltar ao início</button>
+      <h2 id="painel-titulo">Painel de andamento</h2>
+    </div>
+    <p id="painel-vazio" class="muted hidden">
+      Sem dados de andamento. Responda alguns exercícios para acompanhar o progresso.
+    </p>
+
+    <div id="painel-resumo" class="cartao-painel hidden">
+      <h3>Resumo do aluno</h3>
+      <div class="resumo-grid">
+        <div class="resumo-item">
+          <span class="rotulo">Lições concluídas</span>
+          <span class="valor" id="painel-licoes-concluidas">0</span>
+        </div>
+        <div class="resumo-item">
+          <span class="rotulo">Exercícios respondidos</span>
+          <span class="valor" id="painel-total-exercicios">0</span>
+        </div>
+        <div class="resumo-item acerto">
+          <span class="rotulo">Acertos</span>
+          <span class="valor" id="painel-acertos">0</span>
+        </div>
+        <div class="resumo-item erro">
+          <span class="rotulo">Erros</span>
+          <span class="valor" id="painel-erros">0</span>
+        </div>
+        <div class="resumo-item">
+          <span class="rotulo">Aproveitamento</span>
+          <span class="valor" id="painel-porcentagem">0%</span>
+        </div>
+      </div>
+      <div class="linha-barra">
+        <span class="rotulo-barra" id="painel-barra-rotulo">Progresso</span>
+        <div class="barra-progresso">
+          <div class="barra-preenchimento" id="painel-barra-preenchimento"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-anos">
+      <h3>Progresso por ano e lição</h3>
+      <div id="painel-lista-anos"></div>
+    </div>
+
+    <div class="card-tentativas">
+      <h3>Tentativas recentes</h3>
+      <div id="painel-lista-tentativas"></div>
+      <p id="painel-tentativas-vazio" class="muted hidden">
+        Sem tentativas registradas.
+      </p>
     </div>
   </section>
 </main>

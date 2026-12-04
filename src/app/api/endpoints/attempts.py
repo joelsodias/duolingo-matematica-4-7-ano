@@ -13,7 +13,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
-from app.crud import criar_tentativa, atualizar_andamento, listar_tentativas_por_aluno
+from app.crud import criar_tentativa, atualizar_andamento, listar_tentativas_por_aluno, get
 from app.database import get_db
 from app.models import Exercicio
 from app.schemas import (
@@ -124,3 +124,93 @@ def upload_imagem(file: UploadFile = File(...)):
     with destino.open("wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
     return {"url": f"/uploads/{nome}"}
+
+
+# ---------------------------------------------------------------------------
+# Task 7: andamento (painel de progresso do aluno)
+#
+# Endpoints de consulta (somente leitura): resumo geral do aluno e
+# andamento de uma lição específica. O router é montado em /api/andamento
+# em app/main.py, ao lado de /api/content, /api/attempts e /api/ia.
+# ---------------------------------------------------------------------------
+
+andamento_router = APIRouter(tags=["andamento"])
+
+
+@andamento_router.get("")
+def resumo_andamento(
+    aluno_id: str = "default", db: Session = Depends(get_db)
+):
+    """Resumo de andamento do aluno.
+
+    Retorna lições concluídas, total de exercícios respondidos, acertos,
+    erros e porcentagem de aproveitamento (0 a 100). Sem tentativas,
+    todos os valores vêm zerados.
+    """
+    from app.models import Andamento, Tentativa
+
+    tentativas = (
+        db.query(Tentativa)
+        .filter(Tentativa.aluno_id == aluno_id)
+        .all()
+    )
+    total_exercicios = len(tentativas)
+    acertos = sum(1 for t in tentativas if t.correto is True)
+    erros = sum(1 for t in tentativas if t.correto is False)
+    porcentagem = round((acertos / total_exercicios) * 100, 2) if total_exercicios else 0.0
+
+    licoes_concluidas = (
+        db.query(Andamento)
+        .filter(Andamento.aluno_id == aluno_id, Andamento.concluido.is_(True))
+        .count()
+    )
+
+    return {
+        "aluno_id": aluno_id,
+        "licoes_concluidas": licoes_concluidas,
+        "total_exercicios": total_exercicios,
+        "acertos": acertos,
+        "erros": erros,
+        "porcentagem": porcentagem,
+    }
+
+
+@andamento_router.get("/licoes/{licao_id}")
+def andamento_por_licao(
+    licao_id: int, aluno_id: str = "default", db: Session = Depends(get_db)
+):
+    """Andamento do aluno em uma lição específica.
+
+    Retorna exercícios feitos, acertos, erros e se a lição está concluída.
+    Retorna 404 se a lição não existir.
+    """
+    from app.models import Andamento, Licao
+
+    if not get(db, Licao, licao_id):
+        raise HTTPException(status_code=404, detail="Lição não encontrada")
+
+    andamento = (
+        db.query(Andamento)
+        .filter_by(aluno_id=aluno_id, licao_id=licao_id)
+        .first()
+    )
+    if andamento is None:
+        return {
+            "aluno_id": aluno_id,
+            "licao_id": licao_id,
+            "concluido": False,
+            "data_conclusao": None,
+            "exercicios_feitos": 0,
+            "acertos": 0,
+            "erros": 0,
+        }
+
+    return {
+        "aluno_id": andamento.aluno_id,
+        "licao_id": andamento.licao_id,
+        "concluido": andamento.concluido,
+        "data_conclusao": andamento.data_conclusao,
+        "exercicios_feitos": andamento.exercicios_feitos,
+        "acertos": andamento.acertos,
+        "erros": andamento.exercicios_feitos - andamento.acertos,
+    }
