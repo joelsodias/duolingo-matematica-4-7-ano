@@ -28,6 +28,12 @@ app.include_router(content.router, prefix="/api/content")
 app.include_router(attempts.router, prefix="/api/attempts")
 # Alias do caminho chamado pelo frontend (Task 4) e usado nos testes (Task 5).
 app.include_router(attempts.router, prefix="/api/tentativas")
+# Upload dedicado (apenas o endpoint de upload): exposto em /api/upload
+# (chamado pelo frontend da Task 4) e mantido em /api/tentativas/upload
+# (caminho já existente). O router de attempts não é montado em /api para não
+# duplicar POST/GET "/" sob /api.
+app.include_router(attempts.upload_router, prefix="/api")
+app.include_router(attempts.upload_router, prefix="/api/tentativas")
 app.include_router(ia.router, prefix="/api/ia")
 
 # Arquivos de imagem enviados pelos alunos via POST /api/upload.

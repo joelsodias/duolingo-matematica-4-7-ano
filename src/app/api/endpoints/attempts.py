@@ -93,7 +93,10 @@ def listar_tentativas(aluno_id: str = "default", db: Session = Depends(get_db)):
     return listar_tentativas_por_aluno(db, aluno_id=aluno_id)
 
 
-@router.post("/upload")
+upload_router = APIRouter(tags=["upload"])
+
+
+@upload_router.post("/upload")
 def upload_imagem(file: UploadFile = File(...)):
     """Salva o arquivo enviado em uploads/ e retorna a URL de acesso."""
     sufixo = Path(file.filename or "arquivo").suffix

@@ -102,3 +102,20 @@ def test_upload_imagem_salva_em_uploads_e_retorna_url(db):
     arquivo = UPLOAD_DIR / nome
     assert arquivo.exists()
     assert arquivo.read_bytes() == conteudo
+
+
+def test_upload_imagem_no_caminho_api_bare(db):
+    from app.api.endpoints.attempts import UPLOAD_DIR
+
+    conteudo = b"imagem-fake-api-bare"
+    resposta = client.post(
+        "/api/upload",
+        files={"file": ("resolucao-api.png", conteudo, "image/png")},
+    )
+    assert resposta.status_code == 200
+    url = resposta.json()["url"]
+    assert url.startswith("/uploads/")
+    nome = url.rsplit("/", 1)[-1]
+    arquivo = UPLOAD_DIR / nome
+    assert arquivo.exists()
+    assert arquivo.read_bytes() == conteudo

@@ -109,7 +109,7 @@ def atualizar_andamento(
         exercicios_corretos = {
             row[0]
             for row in db.query(Tentativa.exercicio_id)
-            .filter(Tentativa.aluno_id == aluno_id, Tentativa.correto == True)  # noqa: E712
+            .filter(Tentativa.aluno_id == aluno_id, Tentativa.correto.is_(True))
             .distinct()
             .all()
         }
