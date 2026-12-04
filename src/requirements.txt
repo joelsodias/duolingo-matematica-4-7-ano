@@ -3,5 +3,5 @@ uvicorn[standard]
 sqlalchemy
 pydantic
 python-dotenv
-httpx
+google-generativeai
 pytest

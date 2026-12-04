@@ -21,6 +21,7 @@ from app.schemas import (
     TentativaOut,
     TentativaResultado,
 )
+from app.services.llm import avaliar_resolucao
 
 router = APIRouter(tags=["tentativas"])
 
@@ -61,6 +62,22 @@ def registrar_tentativa(dados: TentativaCreate, db: Session = Depends(get_db)):
         correto = None
         feedback = "Este exercício não tem resposta esperada cadastrada."
 
+    # Avaliação por IA (Task 6): enriquece o feedback com o diagnóstico da IA
+    # e guarda feedback_ia e explicacao_materia na tentativa. A chamada é
+    # feita sempre (acertos e erros) e nunca quebra o fluxo: sem chave ou em
+    # falha da API, o app continua com o feedback determinístico apenas.
+    feedback_ia = None
+    explicacao_materia = None
+    try:
+        avaliacao = avaliar_resolucao(exercicio.enunciado, dados.resposta_aluno)
+        feedback_ia = avaliacao.get("feedback")
+        explicacao_materia = avaliacao.get("explicacao_materia")
+        if feedback_ia:
+            feedback = f"{feedback} {feedback_ia}".strip()
+    except Exception:
+        feedback_ia = None
+        explicacao_materia = None
+
     tentativa = criar_tentativa(
         db=db,
         exercicio_id=dados.exercicio_id,
@@ -68,6 +85,8 @@ def registrar_tentativa(dados: TentativaCreate, db: Session = Depends(get_db)):
         resposta_aluno=dados.resposta_aluno,
         imagem_url=dados.imagem_url,
         correto=correto,
+        feedback_ia=feedback_ia,
+        explicacao_materia=explicacao_materia,
     )
     atualizar_andamento(
         db=db, aluno_id=dados.aluno_id, licao_id=exercicio.licao_id, acertou=bool(correto)
