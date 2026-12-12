@@ -20,7 +20,8 @@
     --sombra:0 4px 6px -1px rgb(0 0 0 / 0.1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--fundo);color:#1e293b;line-height:1.6;padding:16px}
+  html{overflow-y:auto}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--fundo);color:#1e293b;line-height:1.6;padding:16px;min-height:100vh}
   .container{max-width:1100px;margin:0 auto}
   header{background:linear-gradient(135deg,var(--azul),#2563eb);color:#fff;padding:32px 24px;border-radius:16px;margin-bottom:24px;text-align:center;box-shadow:var(--sombra)}
   header h1{font-size:1.5rem;margin-bottom:8px}
@@ -34,8 +35,10 @@
   button.filtro.ano.ativo{background:var(--verde);color:#fff;border-color:var(--verde)}
   input#busca{padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;width:260px;font-size:0.95rem}
   .contador{font-size:0.85rem;color:var(--cinza);margin-top:8px}
-  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-  .cartao{background:var(--branco);border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:var(--sombra);transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .cartao{background:var(--branco);border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:var(--sombra);transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;animation:fadeIn .4s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .cartao.escondido{display:none}
   .cartao:hover{transform:translateY(-4px);box-shadow:0 12px 16px -4px rgb(0 0 0 / 0.1)}
   .cabecalho{padding:16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #f1f5f9}
   .ano-chip{width:8px;height:8px;border-radius:50%;flex-shrink:0}
@@ -44,7 +47,6 @@
   .info p{font-size:0.85rem;color:var(--cinza)}
   .corpo{padding:16px}
   .categoria{font-size:0.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cinza);margin-bottom:8px;font-weight:700}
-  .pequena{color:var(--amarelo)}
   .titulo{font-weight:700;font-size:1rem;margin-bottom:10px;color:#0f172a}
   .explicacao{font-size:0.92rem;color:#334155;margin-bottom:14px}
   .exemplo{background:#f8fafc;border-left:4px solid var(--azul);padding:14px;margin:12px 0;border-radius:0 8px 8px 0;font-size:0.9rem}
@@ -67,8 +69,6 @@
   .feedback.ok{background:var(--verde-claro);color:var(--verde);border:1px solid #bbf7d0}
   .feedback.erro{background:var(--vermelho-claro);color:var(--vermelho);border:1px solid #fecaca}
   .vazio{text-align:center;grid-column:1/-1;padding:60px;color:var(--cinza);font-size:1.1rem}
-  .badge-conceito{display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:10px;font-size:0.75rem;margin-right:6px}
-  .badge-pegadinha{display:inline-block:after;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:10px;font-size:0.75rem}
   footer{margin-top:40px;padding:24px;text-align:center;color:var(--cinza);font-size:0.85rem;border-top:1px solid #e2e8f0}
   @media(max-width:640px){body{padding:12px}header{padding:24px 16px}}
 </style>
@@ -89,7 +89,380 @@
     <div class="contador" id="contador"></div>
   </div>
 
-  <div class="grade" id="grade"></div>
+  <div class="grade" id="grade">
+    <!-- 5º ANO -->
+    <article class="cartao ano5 conceito" id="c5-1">
+      <div class="cabecalho">
+        <div class="ano-chip ano5"></div>
+        <div class="info"><h3>Valor posicional e leitura de números grandes</h3><p>5º ano · Números</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Valor posicional e leitura de números grandes</div>
+        <div class="explicacao">Cada posição de um número vale 10 vezes a posição à sua direita. Para ler números grandes, separamos em grupos de três dígitos (unidades, milhares, milhões).</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Ler 4.321.506</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Separar em grupos de três:</span><div class="expressao">4 | 321 | 506</div><div class="explicacao">Começando da direita, vamos agrupando de três em três dígitos.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Ler cada grupo:</span><div class="expressao">4 → quatro milhões</div><div class="explicacao">O primeiro grupo (4) está na posição dos milhões.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Ler o segundo grupo:</span><div class="expressao">321 → trezentos e vinte e um mil</div><div class="explicacao">O segundo grupo está na posição dos milhares.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Ler o terceiro grupo:</span><div class="expressao">506 → quinhentos e seis</div><div class="explicacao">O último grupo são as unidades.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Juntar tudo:</span><div class="expressao">Quatro milhões, trezentos e vinte e um mil, quinhentos e seis</div><div class="explicacao">Leitura completa do número.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Como se lê 2.045.003?</div>
+          <div class="opcoes">
+            <button class="opcao">Dois milhões, quarenta e cinco mil e três</button>
+            <button class="opcao">Dois milhões, quarenta e cinco mil, três</button>
+            <button class="opcao">Dois milhões, quatrocentos e cinco mil e três</button>
+            <button class="opcao">Dois milhões, quarenta e cinco milhões, três</button>
+          </div>
+          <div class="feedback" id="fb-c5-1"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano5 pegadinha" id="c5-2">
+      <div class="cabecalho">
+        <div class="ano-chip ano5"></div>
+        <div class="info"><h3>Troca de sinal ao resolver equações simples</h3><p>5º ano · Operações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">⚠️ Operação pegadinha</div>
+        <div class="titulo">Troca de sinal ao resolver equações simples</div>
+        <div class="explicacao">Quando um número se move de um lado para o outro do sinal de igualdade, a operação se inverte: + vira −, − vira +, × vira ÷, ÷ vira ×.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — x − 7 = 12</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Equação inicial:</span><div class="expressao">x − 7 = 12</div><div class="explicacao">Queremos isolar o x sozinho de um lado.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Mover o −7 para o outro lado:</span><div class="expressao">x = 12 + 7</div><div class="explicacao">O −7 estava do lado esquerdo. Ao passar para o direito, o sinal inverte: − vira +.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Calcular:</span><div class="expressao">x = 19</div><div class="explicacao">12 + 7 = 19.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Verificar:</span><div class="expressao">19 − 7 = 12 ✓</div><div class="explicacao">Substituindo x por 19, a equação fica verdadeira.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Não é apenas "apagar" o sinal. É inverter a operação. Muitos alunos escrevem x = 12 − 7 = 5 (errado!). O certo é inverter: x = 12 + 7 = 19.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Resolva: y + 9 = 20</div>
+          <div class="opcoes">
+            <button class="opcao">y = 11</button>
+            <button class="opcao">y = 29</button>
+            <button class="opcao">y = 9</button>
+            <button class="opcao">y = 180</button>
+          </div>
+          <div class="feedback" id="fb-c5-2"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano5 conceito" id="c5-3">
+      <div class="cabecalho">
+        <div class="ano-chip ano5"></div>
+        <div class="info"><h3>Frações equivalentes e simplificação</h3><p>5º ano · Frações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Frações equivalentes e simplificação</div>
+        <div class="explicacao">Duas frações são equivalentes quando representam a mesma quantidade. Para simplificar, dividimos numerador e denominador pelo mesmo número (MDC).</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Simplificar 10/15</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Encontrar o MDC:</span><div class="expressao">MDC(10, 15) = 5</div><div class="explicacao">O maior número que divide ambos 10 e 15 é 5.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Dividir numerador e denominador por 5:</span><div class="expressao">10 ÷ 5 = 2   e   15 ÷ 5 = 3</div><div class="explicacao">Aplicamos a mesma operação em cima e embaixo para não mudar o valor.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Escrever a fração simplificada:</span><div class="expressao">10/15 = 2/3</div><div class="explicacao">Resultado final: dois terços.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Simplifique 10/15</div>
+          <div class="opcoes">
+            <button class="opcao">2/3</button>
+            <button class="opcao">5/15</button>
+            <button class="opcao">10/3</button>
+            <button class="opcao">1/2</button>
+          </div>
+          <div class="feedback" id="fb-c5-3"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano5 conceito" id="c5-4">
+      <div class="cabecalho">
+        <div class="ano-chip ano5"></div>
+        <div class="info"><h3>Área do retângulo e do quadrado</h3><p>5º ano · Geometria</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Área do retângulo e do quadrado</div>
+        <div class="explicacao">Área do retângulo = base × altura. Área do quadrado = lado × lado. O resultado fica em unidades quadradas (cm², m²).</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Retângulo 6 cm × 4 cm</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Identificar base e altura:</span><div class="expressao">base = 6 cm, altura = 4 cm</div><div class="explicacao">Lemos as medidas do desenho ou do enunciado.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Aplicar fórmula:</span><div class="expressao">Área = base × altura = 6 × 4</div><div class="explicacao">Multiplicamos base pela altura.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Calcular:</span><div class="expressao">6 × 4 = 24</div><div class="explicacao">Resultado da multiplicação.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Colocar unidade:</span><div class="expressao">Área = 24 cm²</div><div class="explicacao">Como multiplicamos cm por cm, fica cm².</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quadrado de lado 5 cm. Qual a área?</div>
+          <div class="opcoes">
+            <button class="opcao">25 cm²</button>
+            <button class="opcao">20 cm²</button>
+            <button class="opcao">10 cm²</button>
+            <button class="opcao">15 cm²</button>
+          </div>
+          <div class="feedback" id="fb-c5-4"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6º ANO -->
+    <article class="cartao ano6 conceito" id="c6-1">
+      <div class="cabecalho">
+        <div class="ano-chip ano6"></div>
+        <div class="info"><h3>Números relativos (positivos e negativos)</h3><p>6º ano · Números</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Números relativos (positivos e negativos)</div>
+        <div class="explicacao">Números relativos incluem positivos e negativos. Na reta numérica, os negativos ficam à esquerda do zero. Adicionar um negativo é como subtrair.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 5 + (−3)</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Interpretar o sinal:</span><div class="expressao">5 + (−3) = 5 − 3</div><div class="explicacao">Somar um negativo é o mesmo que subtrair esse número.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Calcular:</span><div class="expressao">5 − 3 = 2</div><div class="explicacao">Subtração simples.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Interpretar na reta numérica:</span><div class="expressao">Partindo de 5, andar 3 casas para a esquerda → chega em 2</div><div class="explicacao">Confirmamos o resultado visualmente.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado (troca de sinal)</span>Ao mover termos de lado em equações com negativos, o sinal inverte. Ex: x + (−4) = 10 → x = 10 − (−4) → x = 10 + 4 = 14. O sinal do −4 inverte ao passar de lado.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Calcule: −6 + 4</div>
+          <div class="opcoes">
+            <button class="opcao">−2</button>
+            <button class="opcao">2</button>
+            <button class="opcao">−10</button>
+            <button class="opcao">10</button>
+          </div>
+          <div class="feedback" id="fb-c6-1"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano6 pegadinha" id="c6-2">
+      <div class="cabecalho">
+        <div class="ano-chip ano6"></div>
+        <div class="info"><h3>MDC e MMC — não confunda!</h3><p>6º ano · Operações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">⚠️ Operação pegadinha</div>
+        <div class="titulo">MDC e MMC — não confunda!</div>
+        <div class="explicacao">MDC = Maior Divisor Comum (número maior que divide ambos). MMC = Mínimo Múltiplo Comum (número menor que é múltiplo de ambos). Usamos MDC para simplificar frações e MMC para somar frações com denominadores diferentes.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — MDC e MMC de 12 e 18</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Listar divisores de 12:</span><div class="expressao">1, 2, 3, 4, 6, 12</div><div class="explicacao">Números que dividem 12 exatamente.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Listar divisores de 18:</span><div class="expressao">1, 2, 3, 6, 9, 18</div><div class="explicacao">Números que dividem 18 exatamente.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Encontrar MDC:</span><div class="expressao">MDC(12, 18) = 6</div><div class="explicacao">O maior divisor comum a ambos é 6.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Listar múltiplos de 12:</span><div class="expressao">12, 24, 36, 48...</div><div class="explicacao">12 × 1, 12 × 2, 12 × 3...</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Listar múltiplos de 18:</span><div class="expressao">18, 36, 54...</div><div class="explicacao">18 × 1, 18 × 2...</div></div>
+          <div class="passo"><span class="num">6</span><span class="operacao">Encontrar MMC:</span><div class="expressao">MMC(12, 18) = 36</div><div class="explicacao">O menor múltiplo comum a ambos é 36.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Não use MDC onde deveria usar MMC. Para somar 1/4 + 1/6, precisamos do MMC dos denominadores (12), não do MDC.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Para somar 1/4 + 1/6, precisamos de:</div>
+          <div class="opcoes">
+            <button class="opcao">MMC de 4 e 6</button>
+            <button class="opcao">MDC de 4 e 6</button>
+            <button class="opcao">Soma de 4 e 6</button>
+            <button class="opcao">Produto de 4 e 6</button>
+          </div>
+          <div class="feedback" id="fb-c6-2"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano6 conceito" id="c6-3">
+      <div class="cabecalho">
+        <div class="ano-chip ano6"></div>
+        <div class="info"><h3>Soma de frações com denominadores diferentes</h3><p>6º ano · Frações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Soma de frações com denominadores diferentes</div>
+        <div class="explicacao">Para somar frações com denominadores diferentes, transformamos em frações equivalentes com o mesmo denominador (usando o MMC) e depois somamos os numeradores.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 1/4 + 1/6</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Encontrar MMC dos denominadores:</span><div class="expressao">MMC(4, 6) = 12</div><div class="explicacao">Múltiplos de 4: 4, 8, 12... Múltiplos de 6: 6, 12... O menor comum é 12.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Transformar 1/4:</span><div class="expressao">1/4 = (1×3)/(4×3) = 3/12</div><div class="explicacao">Multiplicamos numerador e denominador por 3 para chegar a 12.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Transformar 1/6:</span><div class="expressao">1/6 = (1×2)/(6×2) = 2/12</div><div class="explicacao">Multiplicamos numerador e denominador por 2 para chegar a 12.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Somar os numeradores:</span><div class="expressao">3/12 + 2/12 = (3+2)/12 = 5/12</div><div class="explicacao">Denominador continua 12; somamos só os numeradores.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Resultado:</span><div class="expressao">1/4 + 1/6 = 5/12</div><div class="explicacao">Já está simplificada (não dá para reduzir mais).</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é 1/3 + 1/6?</div>
+          <div class="opcoes">
+            <button class="opcao">1/2</button>
+            <button class="opcao">2/9</button>
+            <button class="opcao">1/9</button>
+            <button class="opcao">1/18</button>
+          </div>
+          <div class="feedback" id="fb-c6-3"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano6 conceito" id="c6-4">
+      <div class="cabecalho">
+        <div class="ano-chip ano6"></div>
+        <div class="info"><h3>Regra de três simples</h3><p>6º ano · Proporções</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Regra de três simples</div>
+        <div class="explicacao">Usada para resolver problemas de proporcionalidade. Montamos: grandeza1 → valor1 ; grandeza2 → x. Então x = (grandeza2 × valor1) ÷ grandeza1.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 3 maçãs custam R$ 6; quanto custam 5?</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Montar proporção:</span><div class="expressao">3 maçãs → R$ 6   ;   5 maçãs → x</div><div class="explicacao">Relacionamos quantidade com preço.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Fazer produto em cruz:</span><div class="expressao">3 × x = 5 × 6</div><div class="explicacao">Multiplicamos diagonalmente: 3 por x, e 5 por 6.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Calcular:</span><div class="expressao">3x = 30</div><div class="explicacao">5 × 6 = 30.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Isolar x:</span><div class="expressao">x = 30 ÷ 3</div><div class="explicacao">Dividimos ambos os lados por 3.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Resultado:</span><div class="expressao">x = R$ 10</div><div class="explicacao">5 maçãs custam R$ 10.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: 4 cadernos custam R$ 20. Quanto custam 7 cadernos?</div>
+          <div class="opcoes">
+            <button class="opcao">R$ 35</button>
+            <button class="opcao">R$ 28</button>
+            <button class="opcao">R$ 24</button>
+            <button class="opcao">R$ 30</button>
+          </div>
+          <div class="feedback" id="fb-c6-4"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7º ANO -->
+    <article class="cartao ano7 conceito" id="c7-1">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Linguagem algébrica e monômios</h3><p>7º ano · Álgebra</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Linguagem algébrica e monômios</div>
+        <div class="explicacao">Usamos letras para representar números. Um monômio é uma expressão como 3x ou −5ab², com coeficiente e variáveis elevadas a expoentes inteiros.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Analisar 4a²b</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Identificar coeficiente:</span><div class="expressao">Coeficiente = 4</div><div class="explicacao">O número que acompanha as variáveis.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Identificar variáveis:</span><div class="expressao">Variáveis = a e b</div><div class="explicacao">As letras que representam grandezas.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Identificar expoentes:</span><div class="expressao">a tem expoente 2; b tem expoente 1 (implícito)</div><div class="explicacao">Quando não expoente nenhum, é 1.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Calcular grau:</span><div class="expressao">Grau = 2 + 1 = 3</div><div class="explicacao">Soma dos expoentes de todas as variáveis.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Qual o coeficiente de −7xy²?</div>
+          <div class="opcoes">
+            <button class="opcao">−7</button>
+            <button class="opcao">7</button>
+            <button class="opcao">−7x</button>
+            <button class="opcao">y²</button>
+          </div>
+          <div class="feedback" id="fb-c7-1"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano7 pegadinha" id="c7-2">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Equação de 1º grau com frações (MDC e troca de sinal)</h3><p>7º ano · Álgebra</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">⚠️ Operação pegadinha</div>
+        <div class="titulo">Equação de 1º grau com frações (MDC e troca de sinal)</div>
+        <div class="explicacao">Para resolver equações com frações, multiplicamos toda a equação pelo MDC dos denominadores para eliminar as frações. Depois isolamos x, lembrando de inverter o sinal ao mover termos.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — x/2 − 4/5 = 1/3 + x</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Encontrar MDC dos denominadores:</span><div class="expressao">MDC(2, 5, 3) = 30</div><div class="explicacao">Denominadores são 2, 5 e 3. O menor múltiplo comum é 30.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Multiplicar TODA a equação por 30:</span><div class="expressao">30·(x/2) − 30·(4/5) = 30·(1/3) + 30·x</div><div class="explicacao">Multiplicamos cada termo por 30 para eliminar as frações.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Simplificar cada termo:</span><div class="expressao">15x − 24 = 10 + 30x</div><div class="explicacao">30/2=15, 30/5=6 (6×4=24), 30/3=10 (10×1=10), 30·x=30x.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Mover 30x para o lado esquerdo:</span><div class="expressao">15x − 30x − 24 = 10</div><div class="explicacao">O 30x estava do lado direito; ao passar, inverte: +30x vira −30x.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Mover −24 para o lado direito:</span><div class="expressao">15x − 30x = 10 + 24</div><div class="explicacao">O −24 estava do lado esquerdo; ao passar, inverte: −24 vira +24.</div></div>
+          <div class="passo"><span class="num">6</span><span class="operacao">Simplificar:</span><div class="expressao">−15x = 34</div><div class="explicacao">15x − 30x = −15x; 10 + 24 = 34.</div></div>
+          <div class="passo"><span class="num">7</span><span class="operacao">Isolar x:</span><div class="expressao">x = 34 ÷ (−15)</div><div class="explicacao">Dividimos ambos os lados por −15.</div></div>
+          <div class="passo"><span class="num">8</span><span class="operacao">Resultado:</span><div class="expressao">x = −34/15</div><div class="explicacao">Resposta final.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Duas pegadinhas</span>1) Esquecer de multiplicar TODOS os termos pelo MDC (alguns alunos só multiplicam as frações). 2) Esquecer de inverter o sinal ao mover −4/5 (virou +4/5) ou 30x (virou −30x). Esses erros mudam todo o resultado.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Resolva: x/2 − 4/5 = 1/3 + x</div>
+          <div class="opcoes">
+            <button class="opcao">−34/15</button>
+            <button class="opcao">34/15</button>
+            <button class="opcao">−15/34</button>
+            <button class="opcao">15/34</button>
+          </div>
+          <div class="feedback" id="fb-c7-2"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano7 conceito" id="c7-3">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Equação de 2ª incógnita (substituição)</h3><p>7º ano · Álgebra</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Equação de 2ª incógnita (substituição)</div>
+        <div class="explicacao">Quando temos duas equações e duas incógnitas, isolamos uma variável em uma equação e substituímos na outra. Assim resolvemos uma equação de 1º grau de cada vez.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — x + y = 10 e x − y = 2</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Somar as duas equações:</span><div class="expressao">(x + y) + (x − y) = 10 + 2</div><div class="explicacao">Somando lado a lado, o y e o −y se cancelam.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Simplificar:</span><div class="expressao">2x = 12</div><div class="explicacao">x + x = 2x; y − y = 0.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Isolar x:</span><div class="expressao">x = 12 ÷ 2</div><div class="explicacao">Dividimos ambos os lados por 2.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Resultado de x:</span><div class="expressao">x = 6</div><div class="explicacao">Primeira incógnita encontrada.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Substituir x na primeira equação:</span><div class="expressao">6 + y = 10</div><div class="explicacao">Colocamos x = 6 em x + y = 10.</div></div>
+          <div class="passo"><span class="num">6</span><span class="operacao">Isolar y:</span><div class="expressao">y = 10 − 6</div><div class="explicacao">O +6 passa para o outro lado e vira −6.</div></div>
+          <div class="passo"><span class="num">7</span><span class="operacao">Resultado de y:</span><div class="expressao">y = 4</div><div class="explicacao">Segunda incógnita encontrada.</div></div>
+          <div class="passo"><span class="num">8</span><span class="operacao">Verificar:</span><div class="expressao">6 + 4 = 10 ✓   e   6 − 4 = 2 ✓</div><div class="explicacao">Ambas as equações ficam verdadeiras.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Se x + y = 10 e x − y = 2, qual é x?</div>
+          <div class="opcoes">
+            <button class="opcao">6</button>
+            <button class="opcao">4</button>
+            <button class="opcao">5</button>
+            <button class="opcao">8</button>
+          </div>
+          <div class="feedback" id="fb-c7-3"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano7 conceito" id="c7-4">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Área do triângulo e perímetro</h3><p>7º ano · Geometria</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Área do triângulo e perímetro</div>
+        <div class="explicacao">Área do triângulo = (base × altura) ÷ 2. Perímetro = soma de todos os lados. Não esqueça de dividir por 2 na área!</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Triângulo base 8 cm, altura 5 cm</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Identificar base e altura:</span><div class="expressao">base = 8 cm, altura = 5 cm</div><div class="explicacao">Lemos as medidas do enunciado.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Multiplicar base por altura:</span><div class="expressao">8 × 5 = 40</div><div class="explicacao">Primeiro fazemos base × altura.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Dividir por 2:</span><div class="expressao">40 ÷ 2 = 20</div><div class="explicacao">O triângulo é metade do retângulo, então dividimos por 2.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Resultado:</span><div class="expressao">Área = 20 cm²</div><div class="explicacao">Unidade quadrada porque multiplicamos cm por cm.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Esquecer de dividir por 2 é o erro mais comum na área do triângulo. Lembre: o triângulo é metade de um retângulo.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Área de triângulo base 10 cm, altura 6 cm</div>
+          <div class="opcoes">
+            <button class="opcao">30 cm²</button>
+            <button class="opcao">60 cm²</button>
+            <button class="opcao">16 cm²</button>
+            <button class="opcao">15 cm²</button>
+          </div>
+          <div class="feedback" id="fb-c7-4"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano7 pegadinha" id="c7-5">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Ordem das operações (PEMDAS)</h3><p>7º ano · Operações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">⚠️ Operação pegadinha</div>
+        <div class="titulo">Ordem das operações (PEMDAS)</div>
+        <div class="explicacao">Sempre resolva na ordem: Parênteses, Expoentes, Multiplicação/Divisão (da esquerda para a direita), Adição/Subtração (da esquerda para a direita).</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 8 + 2 × 3</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Verificar parênteses e expoentes:</span><div class="expressao">Não há parênteses nem expoentes.</div><div class="explicacao">Passamos direto para multiplicação/divisão.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Fazer multiplicação primeiro:</span><div class="expressao">2 × 3 = 6</div><div class="explicacao">Multiplicação tem prioridade sobre adição.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Expressão restante:</span><div class="expressao">8 + 6</div><div class="explicacao">Sobrou só a adição.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Fazer adição:</span><div class="expressao">8 + 6 = 14</div><div class="explicacao">Resultado final.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">O que NÃO fazer:</span><div class="expressao">8 + 2 = 10, depois 10 × 3 = 30 (ERRADO)</div><div class="explicacao">Fazer da esquerda para a direita sem respeitar a prioridade da multiplicação.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Muitos fazem da esquerda para a direita sem respeitar que multiplicação vem antes de adição. Sempre priorize × e ÷ sobre + e −.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é 6 + 4 ÷ 2?</div>
+          <div class="opcoes">
+            <button class="opcao">8</button>
+            <button class="opcao">5</button>
+            <button class="opcao">10</button>
+            <button class="opcao">3</button>
+          </div>
+          <div class="feedback" id="fb-c7-5"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
   <div class="vazio" id="vazio" style="display:none">Nenhum conceito encontrado com esses filtros.</div>
 
   <footer>
@@ -98,391 +471,158 @@
 </div>
 
 <script>
-// ==================== DADOS DOS CONCEITOS ====================
-const CONCEITOS = [
-  // ---------- 5º ANO ----------
-  {
-    id:"c5-1", ano:5, anoLabel:"5º ano", categoria:"Números", tipo:"conceito",
-    titulo:"Valor posicional e leitura de números grandes",
-    explicacao:"Cada posição de um número vale 10 vezes a posição à sua direita. Para ler números grandes, separamos em grupos de três dígitos (unidades, milhares, milhões).",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — Ler 4.321.506",
-      passos:[
-        {operacao:"Separar em grupos de três", expressao:"4 | 321 | 506", explicacao:"Começando da direita, vamos agrupando de três em três dígitos."},
-        {operacao":"Ler cada grupo", expressao:"4 → quatro milhões", explicacao:"O primeiro grupo (4) está na posição dos milhões."},
-        {operacao":"Ler o segundo grupo", expressao:"321 → trezentos e vinte e um mil", explicacao:"O segundo grupo está na posição dos milhares."},
-        {operacao":"Ler o terceiro grupo", expressao:"506 → quinhentos e seis", explicacao:"O último grupo são as unidades."},
-        {operacao":"Juntar tudo", expressao:"Quatro milhões, trezentos e vinte e um mil, quinhentos e seis", explicacao:"Leitura completa do número."}
-      ]
-    },
-    exercicio:{enunciado:"Como se lê 2.045.003?", opcoes:["Dois milhões, quarenta e cinco mil e três","Dois milhões, quarenta e cinco mil, três","Dois milhões, quatrocentos e cinco mil e três","Dois milhões, quarenta e cinco milhões, três"], correta:1, feedbackOk:"Correto! Dois milhões, quarenta e cinco mil, três.", feedbackErro:"Errado. Lê-se 'dois milhões, quarenta e cinco mil, três'."}
-  },
-  {
-    id:"c5-2", ano:5, anoLabel:"5º ano", categoria:"Operações", tipo:"pegadinha",
-    titulo":"Troca de sinal ao resolver equações simples",
-    explicacao:"Quando um número se move de um lado para o outro do sinal de igualdade, a operação se inverte: + vira −, − vira +, × vira ÷, ÷ vira ×. Esse é o ponto onde a maioria erra.",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — x − 7 = 12",
-      passos:[
-        {operacao:"Equação inicial", expressao:"x − 7 = 12", explicacao:"Queremos isolar o x sozinho de um lado."},
-        {operacao:"Mover o −7 para o outro lado", expressao:"x = 12 + 7", explicacao:"O −7 estava do lado esquerdo. Ao passar para o direito, o sinal inverte: − vira +."},
-        {operacao:"Calcular", expressao:"x = 19", explicacao:"12 + 7 = 19."},
-        {operacao:"Verificar", expressao:"19 − 7 = 12 ✓", explicacao:"Substituindo x por 12, a equação fica verdadeira."}
-      ]
-    },
-    pegadinha:{rotulo:"⚠️ Cuidado", texto:"Não é apenas 'apagar' o sinal. É inverter a operação. Muitos alunos escrevem x = 12 − 7 = 5 (errado!). O certo é inverter: x = 12 + 7 = 19."},
-    exercicio:{enunciado:"Resolva: y + 9 = 20", opcoes:["y = 11","y = 29","y = 9","y = 180"], correta:0, feedbackOk:"Correto! O +9 vira −9 ao mudar de lado: y = 20 − 9 = 11.", feedbackErro:"Errado. O +9 se move e vira −9: y = 20 − 9 = 11."}
-  },
-  {
-    id:"c5-3", ano:5, anoLabel:"5º ano", categoria:"Frações", tipo:"conceito",
-    titulo":"Frações equivalentes e simplificação",
-    explicacao":"Duas frações são equivalentes quando representam a mesma quantidade. Para simplificar, dividimos numerador e denominador pelo mesmo número (MDC).",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — Simplificar 10/15",
-      passos:[
-        {operacao:"Encontrar o MDC", expressao:"MDC(10, 15) = 5", explicacao:"O maior número que divide ambos 10 e 15 é 5."},
-        {operacao:"Dividir numerador e denominador por 5", expressao:"10 ÷ 5 = 2   e   15 ÷ 5 = 3", explicacao:"Aplicamos a mesma operação em cima e embaixo para não mudar o valor."},
-        {operacao:"Escrever a fração simplificada", expressao:"10/15 = 2/3", explicacao:"Resultado final: dois terços."}
-      ]
-    },
-    exercicio:{enunciado:"Simplifique 10/15", opcoes:["2/3","5/15","10/3","1/2"], correta:0, feedbackOk:"Correto! Dividindo numerador e denominador por 5: 10÷5=2, 15÷5=3, então 2/3.", feedbackErro:"Errado. O MDC de 10 e 15 é 5. 10/15 = 2/3."}
-  },
-  {
-    id:"c5-4", ano:5, anoLabel:"5º ano", categoria:"Geometria", tipo:"conceito",
-    titulo":"Área do retângulo e do quadrado",
-    explicacao":"Área do retângulo = base × altura. Área do quadrado = lado × lado. O resultado fica em unidades quadradas (cm², m²).",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — Retângulo 6 cm × 4 cm",
-      passos:[
-        {operacao:"Identificar base e altura", expressao:"base = 6 cm, altura = 4 cm", explicacao:"Lemos as medidas do desenho ou do enunciado."},
-        {operacao:"Aplicar fórmula", expressao:"Área = base × altura = 6 × 4", explicacao:"Multiplicamos base pela altura."},
-        {operacao:"Calcular", expressao:"6 × 4 = 24", explicacao:"Resultado da multiplicação."},
-        {operacao":"Colocar unidade", expressao:"Área = 24 cm²", explicacao:"Como multiplicamos cm por cm, fica cm²."}
-      ]
-    },
-    exercicio:{enunciado:"Quadrado de lado 5 cm. Qual a área?", opcoes:["25 cm²","20 cm²","10 cm²","15 cm²"], correta:0, feedbackOk:"Correto! Área = 5 × 5 = 25 cm².", feedbackErro:"Errado. Área do quadrado = lado × lado = 5 × 5 = 25 cm²."}
-  },
-  // ---------- 6º ANO ----------
-  {
-    id:"c6-1", ano:6, anoLabel:"6º ano", categoria:"Números", tipo:"conceito",
-    titulo":"Números relativos (positivos e negativos)",
-    explicacao":"Números relativos incluem positivos e negativos. Na reta numérica, os negativos ficam à esquerda do zero. Adicionar um negativo é como subtrair.",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — 5 + (−3)",
-      passos:[
-        {operacao:"Interpretar o sinal", expressao:"5 + (−3) = 5 − 3", explicacao:"Somar um negativo é o mesmo que subtrair esse número."},
-        {operacao":"Calcular", expressao:"5 − 3 = 2", explicacao:"Subtração simples."},
-        {operacao":"Interpretar na reta numérica", expressao:"Partindo de 5, andar 3 casas à esquerda → chega em 2", explicacao:"Confirmamos o resultado visualmente."}
-      ]
-    },
-    pegadinha:{rotulo:"⚠️ Cuidado (troca de sinal)", texto:"Ao mover termos de lado em equações com negativos, o sinal inverte. Ex: x + (−4) = 10 → x = 10 − (−4) → x = 10 + 4 = 14. O sinal do −4 inverte ao passar de lado."},
-    exercicio:{enunciado:"Calcule: −6 + 4", opcoes:["−2","2","−10","10"], correta:0, feedbackOk:"Correto! Comece em −6 e ande 4 para a direita: chega em −2.", feedbackErro:"Errado. −6 + 4 = −2."}
-  },
-  {
-    id:"c6-2", ano:6, anoLabel:"6º ano", categoria:"Operações", tipo:"pegadinha",
-    titulo":"MDC e MMC — não confunda!",
-    explicacao":"MDC = Maior Divisor Comum (número maior que divide ambos). MMC = Mínimo Múltiplo Comum (número menor que é múltiplo de ambos). Usamos MDC para simplificar frações e MMC para somar frações com denominadores diferentes.",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — MDC e MMC de 12 e 18",
-      passos:[
-        {operacao:"Listar divisores de 12", expressao:"1, 2, 3, 4, 6, 12", explicacao:"Números que dividem 12 exatamente."},
-        {operacao:"Listar divisores de 18", expressao:"1, 2, 3, 6, 9, 18", explicacao:"Números que dividem 18 exatamente."},
-        {operacao:"Encontrar MDC", expressao:"MDC(12, 18) = 6", explicacao:"O maior divisor comum a ambos é 6."},
-        {operacao:"Listar múltiplos de 12", expressao:"12, 24, 36, 48...", explicacao:"12 × 1, 12 × 2, 12 × 3..."},
-        {operacao:"Listar múltiplos de 18", expressao:"18, 36, 54...", explicacao:"18 × 1, 18 × 2..."},
-        {operacao:"Encontrar MMC", expressao:"MMC(12, 18) = 36", explicacao:"O menor múltiplo comum a ambos é 36."}
-      ]
-    },
-    pegadinha:{rotulo:"⚠️ Cuidado", texto:"Não use MDC onde deveria usar MMC. Para somar 1/4 + 1/6, precisamos do MMC dos denominadores (12), não do MDC."},
-    exercicio:{enunciado:"Para somar 1/4 + 1/6, precisamos de:", opcoes:["MMC de 4 e 6","MDC de 4 e 6","Soma de 4 e 6","Produto de 4 e 6"], correta:0, feedbackOk:"Correto! Precisamos do MMC(4,6)=12 para colocar ambos com denominador 12.", feedbackErro:"Errado. Usamos o MMC para igualar denominadores na soma de frações."}
-  },
-  {
-    id:"c6-3", ano:6, anoLabel:"6º ano", categoria:"Frações", tipo:"conceito",
-    titulo":"Soma de frações com denominadores diferentes",
-    explicacao":"Para somar frações com denominadores diferentes, transformamos em frações equivalentes com o mesmo denominador (usando o MMC) e depois somamos os numeradores.",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — 1/4 + 1/6",
-      passos:[
-        {operacao:"Encontrar MMC dos denominadores", expressao:"MMC(4, 6) = 12", explicacao:"Múltiplos de 4: 4, 8, 12... Múltiplos de 6: 6, 12... O menor comum é 12."},
-        {operacao:"Transformar 1/4", expressao:"1/4 = (1×3)/(4×3) = 3/12", explicacao:"Multiplicamos numerador e denominador por 3 para chegar a 12."},
-        {operacao:"Transformar 1/6", expressao:"1/6 = (1×2)/(6×2) = 2/12", explicacao:"Multiplicamos numerador e denominador por 2 para chegar a 12."},
-        {operacao:"Somar os numeradores", expressao:"3/12 + 2/12 = (3+2)/12 = 5/12", explicacao:"Denominador continua 12; somamos só os numeradores."},
-        {operacao":"Resultado", expressao:"1/4 + 1/6 = 5/12", explicacao:"Já está simplificada (não dá para reduzir mais)."}
-      ]
-    },
-    exercicio:{enunciado:"Quanto é 1/3 + 1/6?", opcoes:["1/2","2/9","1/9","1/18"], correta:0, feedbackOk:"Correto! MMC(3,6)=6. 1/3 = 2/6. 2/6 + 1/6 = 3/6 = 1/2.", feedbackErro:"Errado. MMC(3,6)=6. 1/3 vira 2/6. 2/6 + 1/6 = 3/6 = 1/2."}
-  },
-  {
-    id:"c6-4", ano:6, anoLabel:"6º ano", categoria:"Proporções", tipo:"conceito",
-    titulo":"Regra de três simples",
-    explicacao":"Usada para resolver problemas de proporcionalidade. Montamos: grandeza1 → valor1 ; grandeza2 → x. Então x = (grandeza2 × valor1) ÷ grandeza1.",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — 3 maçãs custam R$ 6; quanto custam 5?",
-      passos:[
-        {operacao:"Montar proporção", expressao:"3 maçãs → R$ 6   ;   5 maçãs → x", explicacao:"Relacionamos quantidade com preço."},
-        {operacao:"Fazer produto em cruz", expressao:"3 × x = 5 × 6", explicacao:"Multiplicamos diagonalmente: 3 por x, e 5 por 6."},
-        {operacao:"Calcular", expressao:"3x = 30", explicacao:"5 × 6 = 30."},
-        {operacao:"Isolar x", expressao:"x = 30 ÷ 3", explicacao:"Dividimos ambos os lados por 3."},
-        {operacao":"Resultado", expressao:"x = R$ 10", explicacao:"5 maçãs custam R$ 10."}
-      ]
-    },
-    exercicio:{enunciado:"4 cadernos custam R$ 20. Quanto custam 7 cadernos?", opcoes:["R$ 35","R$ 28","R$ 24","R$ 30"], correta:0, feedbackOk:"Correto! 1 caderno = R$ 5. 7 cadernos = 7 × 5 = R$ 35.", feedbackErro:"Errado. Valor unitário = 20 ÷ 4 = 5. 7 × 5 = 35."}
-  },
-  // ---------- 7º ANO ----------
-  {
-    id:"c7-1", ano:7, anoLabel:"7º ano", categoria:"Álgebra", tipo:"conceito",
-    titulo":"Linguagem algébrica e monômios",
-    explicacao":"Usamos letras para representar números. Um monômio é uma expressão como 3x ou −5ab², com coeficiente e variáveis elevadas a expoentes inteiros.",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — Analisar 4a²b",
-      passos:[
-        {operacao:"Identificar coeficiente", expressao:"Coeficiente = 4", explicacao:"O número que acompanha as variáveis."},
-        {operacao:"Identificar variáveis", expressao:"Variáveis = a e b", explicacao:"As letras que representam grandezas."},
-        {operacao:"Identificar expoentes", expressao:"a tem expoente 2; b tem expoente 1 (implícito)", explicacao:"Quando não expoente nenhum, é 1."},
-        {operacao:"Calcular grau", expressao:"Grau = 2 + 1 = 3", explicacao:"Soma dos expoentes de todas as variáveis."}
-      ]
-    },
-    exercicio:{enunciado:"Qual o coeficiente de −7xy²?", opcoes:["−7","7","−7x","y²"], correta:0, feedbackOk:"Correto! O coeficiente é o número que acompanha as variáveis: −7.", feedbackErro:"Errado. O coeficiente de −7xy² é −7."}
-  },
-  {
-    id:"c7-2", ano:7, anoLabel:"7º ano", categoria:"Álgebra", tipo:"pegadinha",
-    titulo":"Equação de 1º grau com frações (MDC e troca de sinal)",
-    explicacao":"Para resolver equações com frações, multiplicamos toda a equação pelo MDC dos denominadores para eliminar as frações. Depois isolamos x, lembrando de inverter o sinal ao mover termos.",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — x/2 − 4/5 = 1/3 + x",
-      passos:[
-        {operacao:"Encontrar MDC dos denominadores", expressao:"MDC(2, 5, 3) = 30", explicacao:"Denominadores são 2, 5 e 3. O menor múltiplo comum é 30."},
-        {operacao:"Multiplicar TODA a equação por 30", expressao:"30·(x/2) − 30·(4/5) = 30·(1/3) + 30·x", explicacao:"Multiplicamos cada termo por 30 para eliminar as frações."},
-        {operacao":"Simplificar cada termo", expressao:"15x − 24 = 10 + 30x", explicacao:"30/2=15, 30/5=6 (6×4=24), 30/3=10 (10×1=10), 30·x=30x."},
-        {operacao:"Mover 30x para o lado esquerdo", expressao:"15x − 30x − 24 = 10", explicacao:"O 30x estava do lado direito; ao passar, inverte: +30x vira −30x."},
-        {operacao:"Mover −24 para o lado direito", expressao:"15x − 30x = 10 + 24", explicacao:"O −24 estava do lado esquerdo; ao passar, inverte: −24 vira +24."},
-        {operacao:"Simplificar", expressao:"−15x = 34", explicacao:"15x − 30x = −15x; 10 + 24 = 34."},
-        {operacao:"Isolar x", expressao:"x = 34 ÷ (−15)", explicacao:"Dividimos ambos os lados por −15."},
-        {operacao":"Resultado", expressao:"x = −34/15", explicacao:"Resposta final."}
-      ]
-    },
-    pegadinha:{rotulo:"⚠️ Duas pegadinhas", texto:"1) Esquecer de multiplicar TODOS os termos pelo MDC (alguns alunos só multiplicam as frações). 2) Esquecer de inverter o sinal ao mover −4/5 (virou +4/5) ou 30x (virou −30x). Esses erros mudam todo o resultado."},
-    exercicio:{enunciado:"Resolva: x/2 − 4/5 = 1/3 + x", opcoes:["−34/15","34/15","−15/34","15/34"], correta:0, feedbackOk:"Correto! Multiplicando por 30: 15x − 24 = 10 + 30x → −15x = 34 → x = −34/15.", feedbackErro:"Errado. O MDC é 30. Multiplicando: 15x − 24 = 10 + 30x. Movendo termos (com troca de sinal): −15x = 34, logo x = −34/15."}
-  },
-  {
-    id:"c7-3", ano:7, anoLabel:"7º ano", categoria:"Álgebra", tipo:"conceito",
-    titulo":"Equação de 2ª incógnita (substituição)",
-    explicacao":"Quando temos duas equações e duas incógnitas, isolamos uma variável em uma equação e substituímos na outra. Assim resolvemos uma equação de 1º grau de cada vez.",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — x + y = 10 e x − y = 2",
-      passos:[
-        {operacao:"Somar as duas equações", expressao:"(x + y) + (x − y) = 10 + 2", explicacao:"Somando lado a lado, o y e o −y se cancelam."},
-        {operacao:"Simplificar", expressao:"2x = 12", explicacao:"x + x = 2x; y − y = 0."},
-        {operacao:"Isolar x", expressao:"x = 12 ÷ 2", explicacao:"Dividimos ambos os lados por 2."},
-        {operacao":"Resultado de x", expressao:"x = 6", explicacao:"Primeira incógnita encontrada."},
-        {operacao:"Substituir x na primeira equação", expressao:"6 + y = 10", explicacao:"Colocamos x = 6 em x + y = 10."},
-        {operacao:"Isolar y", expressao:"y = 10 − 6", explicacao:"O +6 passa para o outro lado e vira −6."},
-        {operacao":"Resultado de y", expressao:"y = 4", explicacao:"Segunda incógnita encontrada."},
-        {operacao":"Verificar", expressao:"6 + 4 = 10 ✓   e   6 − 4 = 2 ✓", explicacao:"Ambas as equações ficam verdadeiras."}
-      ]
-    },
-    exercicio:{enunciado:"Se x + y = 10 e x − y = 2, qual é x?", opcoes:["6","4","5","8"], correta:0, feedbackOk:"Correto! Somando as equações: 2x = 12, então x = 6.", feedbackErro:"Errado. Some as equações: (x+y) + (x−y) = 10 + 2 → 2x = 12 → x = 6."}
-  },
-  {
-    id:"c7-4", ano:7, anoLabel:"7º ano", categoria:"Geometria", tipo:"conceito",
-    titulo":"Área do triângulo e perímetro",
-    explicacao":"Área do triângulo = (base × altura) ÷ 2. Perímetro = soma de todos os lados. Não esqueça de dividir por 2 na área!",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — Triângulo base 8 cm, altura 5 cm",
-      passos:[
-        {operacao:"Identificar base e altura", expressao:"base = 8 cm, altura = 5 cm", explicacao:"Lemos as medidas do enunciado."},
-        {operacao:"Multiplicar base por altura", expressao:"8 × 5 = 40", explicacao:"Primeiro fazemos base × altura."},
-        {operacao:"Dividir por 2", expressao:"40 ÷ 2 = 20", explicacao:"O triângulo é metade do retângulo, então dividimos por 2."},
-        {operacao":"Resultado", expressao:"Área = 20 cm²", explicacao:"Unidade quadrada porque multiplicamos cm por cm."}
-      ]
-    },
-    pegadinha:{rotulo:"⚠️ Cuidado", texto:"Esquecer de dividir por 2 é o erro mais comum na área do triângulo. Lembre: o triângulo é metade de um retângulo."},
-    exercicio:{enunciado:"Área de triângulo base 10 cm, altura 6 cm", opcoes:["30 cm²","60 cm²","16 cm²","15 cm²"], correta:0, feedbackOk:"Correto! (10 × 6) ÷ 2 = 30 cm².", feedbackErro:"Errado. Não esqueça de dividir por 2: (10 × 6) ÷ 2 = 30 cm²."}
-  },
-  {
-    id:"c7-5", ano:7, anoLabel:"7º ano", categoria:"Operações", tipo:"pegadinha",
-    titulo":"Ordem das operações (PEMDAS)",
-    explicacao":"Sempre resolva na ordem: Parênteses, Expoentes, Multiplicação/Divisão (da esquerda para a direita), Adição/Subtração (da esquerda para a direita).",
-    exemplo:{
-      rotulo:"Exemplo passo a passo — 8 + 2 × 3",
-      passos:[
-        {operacao:"Verificar parênteses e expoentes", expressao:"Não há parênteses nem expoentes.", explicacao:"Passamos direto para multiplicação/divisão."},
-        {operacao:"Fazer multiplicação primeiro", expressao:"2 × 3 = 6", explicacao:"Multiplicação tem prioridade sobre adição."},
-        {operacao:"Expressão restante", expressao:"8 + 6", explicacao:"Sobrou só a adição."},
-        {operacao:"Fazer adição", expressao:"8 + 6 = 14", explicacao:"Resultado final."},
-        {operacao:"O que NÃO fazer", expressao:"8 + 2 = 10, depois 10 × 3 = 30 (ERRADO)", explicacao:"Fazer da esquerda para a direita sem respeitar a prioridade da multiplicação."}
-      ]
-    },
-    pegadinha:{rotulo:"⚠️ Cuidado", texto:"Muitos fazem da esquerda para a direita sem respeitar que multiplicação vem antes de adição. Sempre priorize × e ÷ sobre + e −."},
-    exercicio:{enunciado:"Quanto é 6 + 4 ÷ 2?", opcoes:["8","5","10","3"], correta:0, feedbackOk:"Correto! Divisão primeiro: 4 ÷ 2 = 2. Depois 6 + 2 = 8.", feedbackErro:"Errado. Divisão antes de adição: 4 ÷ 2 = 2, então 6 + 2 = 8."}
+(function(){
+  var anoAtual = null;
+  var catAtual = null;
+  var busca = "";
+
+  var anoFiltros = document.getElementById('filtros-ano');
+  var catFiltros = document.getElementById('filtros-categoria');
+  var contador = document.getElementById('contador');
+  var buscaInput = document.getElementById('busca');
+  var cartoes = document.querySelectorAll('.cartao');
+
+  function atualizarBotoes(grupo, valorAtual) {
+    [].forEach.call(grupo.children, function(btn){
+      if(btn.classList.contains('filtro')) {
+        var texto = btn.textContent.trim();
+        var ativo = false;
+        if(texto === 'Todos') {
+          ativo = (valorAtual === null);
+        } else if(texto === '⚠️ Pegadinhas') {
+          ativo = (valorAtual === 'pegadinha');
+        } else if(texto === '📘 Conceitos') {
+          ativo = (valorAtual === 'conceito');
+        } else {
+          var num = parseInt(texto);
+          ativo = (!isNaN(num) && num === valorAtual);
+        }
+        btn.classList.toggle('ativo', ativo);
+      }
+    });
   }
-];
 
-// ==================== RENDERIZAÇÃO ====================
-let anoAtual = null;
-let catAtual = null;
-let busca = "";
+  function renderFiltros() {
+    var anos = [5,6,7];
+    anoFiltros.innerHTML = '';
+    var lblAno = document.createElement('span');
+    lblAno.textContent = 'Ano:';
+    lblAno.style.cssText = 'font-size:.8rem;color:#64748b;font-weight:600';
+    anoFiltros.appendChild(lblAno);
+    var btnTodos = document.createElement('button');
+    btnTodos.className = 'filtro ano ' + (anoAtual===null?'ativo':'');
+    btnTodos.textContent = 'Todos';
+    anoFiltros.appendChild(btnTodos);
+    anos.forEach(function(a){
+      var b = document.createElement('button');
+      b.className = 'filtro ano ' + (anoAtual===a?'ativo':'');
+      b.textContent = a + 'º ano';
+      anoFiltros.appendChild(b);
+    });
 
-const anoFiltros = document.getElementById('filtros-ano');
-const catFiltros = document.getElementById('filtros-categoria');
-const grade = document.getElementById('grade');
-const vazio = document.getElementById('vazio');
-const contador = document.getElementById('contador');
-const buscaInput = document.getElementById('busca');
+    catFiltros.innerHTML = '';
+    var lblCat = document.createElement('span');
+    lblCat.textContent = 'Tipo:';
+    lblCat.style.cssText = 'font-size:.8rem;color:#64748b;font-weight:600;margin-left:10px';
+    catFiltros.appendChild(lblCat);
+    var btnTodosCat = document.createElement('button');
+    btnTodosCat.className = 'filtro ' + (catAtual===null?'ativo':'');
+    btnTodosCat.textContent = 'Todos';
+    catFiltros.appendChild(btnTodosCat);
+    var btnConc = document.createElement('button');
+    btnConc.className = 'filtro ' + (catAtual==='conceito'?'ativo':'');
+    btnConc.textContent = '📘 Conceitos';
+    catFiltros.appendChild(btnConc);
+    var btnPeg = document.createElement('button');
+    btnPeg.className = 'filtro ' + (catAtual==='pegadinha'?'ativo':'');
+    btnPeg.textContent = '⚠️ Pegadinhas';
+    catFiltros.appendChild(btnPeg);
+  }
 
-const anos = [...new Set(CONCEITOS.map(c => c.ano))].sort();
-const categorias = [...new Set(CONCEITOS.map(c => c.categoria))];
+  function render() {
+    var termo = busca.toLowerCase();
+    var total = 0;
+    [].forEach.call(cartoes, function(card){
+      var mostra = true;
+      if(anoAtual !== null) {
+        mostra = mostra && card.classList.contains('ano'+anoAtual);
+      }
+      if(catAtual !== null) {
+        mostra = mostra && card.classList.contains(catAtual);
+      }
+      if(termo) {
+        var texto = (card.textContent || '').toLowerCase();
+        mostra = mostra && texto.indexOf(termo) !== -1;
+      }
+      if(mostra) {
+        card.classList.remove('escondido');
+        total++;
+      } else {
+        card.classList.add('escondido');
+      }
+    });
+    var el = document.getElementById('vazio');
+    var cont = document.getElementById('contador');
+    if(total === 0) {
+      el.style.display = 'block';
+      cont.textContent = '0 conceitos';
+    } else {
+      el.style.display = 'none';
+      cont.textContent = total + ' conceito' + (total!==1?'s':'');
+    }
+  }
 
-function renderFiltros() {
-  anoFiltros.innerHTML = '';
-  catFiltros.innerHTML = '';
-
-  const lblAno = document.createElement('span');
-  lblAno.textContent = 'Ano:';
-  lblAno.style.cssText = 'font-size:.8rem;color:#64748b;font-weight:600';
-  anoFiltros.appendChild(lblAno);
-
-  const btnTodosAno = document.createElement('button');
-  btnTodosAno.className = 'filtro ano ' + (anoAtual===null?'ativo':'');
-  btnTodosAno.textContent = 'Todos';
-  btnTodosAno.onclick = () => { anoAtual = null; atualizarBotoesAno(); render(); };
-  anoFiltros.appendChild(btnTodosAno);
-
-  anos.forEach(a => {
-    const b = document.createElement('button');
-    b.className = 'filtro ano ' + (anoAtual===a?'ativo':'');
-    b.textContent = a + 'º ano';
-    b.onclick = () => { anoAtual = (anoAtual===a ? null : a); atualizarBotoesAno(); render(); };
-    anoFiltros.appendChild(b);
+  anoFiltros.addEventListener('click', function(e){
+    if(e.target.tagName === 'BUTTON') {
+      var t = e.target.textContent.trim();
+      if(t === 'Todos') anoAtual = null;
+      else {
+        var n = parseInt(t);
+        anoAtual = (anoAtual === n ? null : n);
+      }
+      atualizarBotoes(anoFiltros, anoAtual);
+      render();
+    }
   });
 
-  const lblCat = document.createElement('span');
-  lblCat.textContent = 'Tipo:';
-  lblCat.style.cssText = 'font-size:.8rem;color:#64748b;font-weight:600;margin-left:10px';
-  catFiltros.appendChild(lblCat);
-
-  const btnTodosCat = document.createElement('button');
-  btnTodosCat.className = 'filtro ' + (catAtual===null?'ativo':'');
-  btnTodosCat.textContent = 'Todos';
-  btnTodosCat.onclick = () => { catAtual = null; atualizarBotoesCat(); render(); };
-  catFiltros.appendChild(btnTodosCat);
-
-  ['conceito','pegadinha'].forEach(cat => {
-    const b = document.createElement('button');
-    b.className = 'filtro ' + (catAtual===cat?'ativo':'');
-    b.textContent = cat === 'pegadinha' ? '⚠️ Pegadinhas' : '📘 Conceitos';
-    b.onclick = () => { catAtual = (catAtual===cat ? null : cat); render(); };
-    catFiltros.appendChild(b);
+  catFiltros.addEventListener('click', function(e){
+    if(e.target.tagName === 'BUTTON') {
+      var t = e.target.textContent.trim();
+      if(t === 'Todos') catAtual = null;
+      else if(t === '⚠️ Pegadinhas') catAtual = (catAtual === 'pegadinha' ? null : 'pegadinha');
+      else if(t === '📘 Conceitos') catAtual = (catAtual === 'conceito' ? null : 'conceito');
+      atualizarBotoes(catFiltros, catAtual);
+      render();
+    }
   });
-}
 
-function atualizarBotoesAno() {
-  [...anoFiltros.children].forEach((el, i) => {
-    if(i===0) return;
-    const btn = el;
-    btn.classList.toggle('ativo', btn.textContent==='Todos' ? anoAtual===null : parseInt(btn.textContent)===anoAtual);
+  buscaInput.addEventListener('input', function(){
+    busca = buscaInput.value.toLowerCase();
+    render();
   });
-}
-function atualizarBotoesCat() {
-  [...catFiltros.children].forEach((el, i) => {
-    if(i===0) return;
-    el.classList.toggle('ativo', el.textContent==='Todos' ? catAtual===null : (el.textContent.startsWith('⚠️') ? catAtual==='pegadinha' : catAtual==='conceito'));
-  });
-}
 
-function filtrar() {
-  const termo = busca.toLowerCase();
-  return CONCEITOS.filter(c => {
-    const okAno = anoAtual===null || c.ano===anoAtual;
-    const okCat = catAtual===null || c.tipo===catAtual;
-    const okBusca = !termo ||
-      c.titulo.toLowerCase().includes(termo) ||
-      c.explicacao.toLowerCase().includes(termo) ||
-      (c.exemplo&&c.exemplo.rotulo.toLowerCase().includes(termo)) ||
-      c.exemplo&&c.exemplo.passos&&c.exemplo.passos.some(p => p.expressao.toLowerCase().includes(termo) || p.explicacao.toLowerCase().includes(termo)) ||
-      (c.pegadinha&&c.pegadinha.texto.toLowerCase().includes(termo)) ||
-      (c.exercicio&&c.exercicio.enunciado.toLowerCase().includes(termo));
-    return okAno && okCat && okBusca;
-  });
-}
-
-function render() {
-  const lista = filtrar();
-  grade.innerHTML = '';
-  contador.textContent = lista.length + ' conceito' + (lista.length!==1?'s':'');
-  if(lista.length===0){ vazio.style.display='block'; return; }
-  vazio.style.display='none';
-
-  lista.forEach(c => {
-    const card = document.createElement('article');
-    card.className = 'cartao';
-    let passosHtml = '';
-    if(c.exemplo&&c.exemplo.passos){
-      passosHtml = '<div class="exemplo"><span class="rotulo">'+c.exemplo.rotulo+'</span>';
-      c.exemplo.passos.forEach((p, i) => {
-        passosHtml += '<div class="passo"><span class="num">'+(i+1)+'</span><span class="operacao">'+p.operacao+':</span><div class="expressao">'+p.expressao+'</div><div class="explicacao">'+p.explicacao+'</div></div>';
+  [].forEach.call(document.querySelectorAll('.opcao'), function(btn){
+    btn.addEventListener('click', function(){
+      var exercicio = btn.closest('.exercicio');
+      var opcoes = exercicio.querySelectorAll('.opcao');
+      var idx = Array.prototype.indexOf.call(opcoes, btn);
+      var corretaIdx = parseInt(exercicio.getAttribute('data-correta')) || 0;
+      var fb = exercicio.querySelector('.feedback');
+      var correto = (idx === corretaIdx);
+      fb.style.display = 'block';
+      fb.className = 'feedback ' + (correto ? 'ok' : 'erro');
+      fb.textContent = correto ? 'Correto!' : 'Errado. Tente novamente.';
+      [].forEach.call(opcoes, function(b,i){
+        b.disabled = true;
+        if(i === corretaIdx) b.classList.add('correta');
+        if(i === idx && !correto) b.classList.add('errada');
       });
-      passosHtml += '</div>';
-    }
-    let pegadinhaHtml = '';
-    if(c.pegadinha){
-      pegadinhaHtml = '<div class="pegadinha"><span class="rotulo">'+c.pegadinha.rotulo+'</span>'+c.pegadinha.texto+'</div>';
-    }
-    let exercicioHtml = '';
-    if(c.exercicio){
-      exercicioHtml = '<div class="exercicio" id="ex-'+c.id+'"><div class="enunciado">✍️ Exercício: '+c.exercicio.enunciado+'</div><div class="opcoes" id="ops-'+c.id+'"></div><div class="feedback" id="fb-'+c.id+'"></div></div>';
-    }
-    card.innerHTML = `
-      <div class="cabecalho">
-        <div class="ano-chip ano${c.ano}"></div>
-        <div class="info">
-          <h3>${c.titulo}</h3>
-          <p>${c.anoLabel} · ${c.categoria}</p>
-        </div>
-      </div>
-      <div class="corpo">
-        <div class="categoria">${c.tipo==='pegadinha'?'⚠️ Operação pegadinha':'📘 Conceito principal'}</div>
-        <div class="titulo">${c.titulo}</div>
-        <div class="explicacao">${c.explicacao}</div>
-        ${passosHtml}
-        ${pegadinhaHtml}
-        ${exercicioHtml}
-      </div>
-    `;
-    grade.appendChild(card);
-
-    if(c.exercicio) montarExercicio(c);
+    });
   });
-}
 
-function montarExercicio(c) {
-  const opsEl = document.getElementById('ops-' + c.id);
-  const fbEl = document.getElementById('fb-' + c.id);
-  c.exercicio.opcoes.forEach((op, i) => {
-    const b = document.createElement('button');
-    b.className = 'opcao';
-    b.textContent = op;
-    b.onclick = () => responder(c, i, b, opsEl, fbEl);
-    opsEl.appendChild(b);
-  });
-}
-
-function responder(c, idx, btn, opsEl, fbEl) {
-  const correto = idx === c.exercicio.correta;
-  fbEl.style.display = 'block';
-  fbEl.className = 'feedback ' + (correto?'ok':'erro');
-  fbEl.textContent = correto ? c.exercicio.feedbackOk : c.exercicio.feedbackErro;
-  [...opsEl.children].forEach((b,i)=>{
-    b.disabled = true;
-    if(i===c.exercicio.correta) b.classList.add('correta');
-    if(i===idx && !correto) b.classList.add('errada');
-  });
-}
-
-buscaInput.addEventListener('input', () => { busca = buscaInput.value.toLowerCase(); render(); });
-
-renderFiltros();
-render();
+  renderFiltros();
+  render();
+})();
 </script>
 </body>
 </html>
