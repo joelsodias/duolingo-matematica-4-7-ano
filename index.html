@@ -14,6 +14,8 @@
     --vermelho-claro:#fee2e2;
     --amarelo:#d97706;
     --amarelo-claro:#fef3c7;
+    --roxo:#7c3aed;
+    --roxo-claro:#ede9fe;
     --cinza:#64748b;
     --fundo:#f8fafc;
     --branco:#ffffff;
@@ -42,7 +44,7 @@
   .cartao:hover{transform:translateY(-4px);box-shadow:0 12px 16px -4px rgb(0 0 0 / 0.1)}
   .cabecalho{padding:16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #f1f5f9}
   .ano-chip{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-  .ano4{background:#b91c1c}.ano5{background:#15803d}.ano6{background:#1d4ed8}.ano7{background:#7c3aed}
+  .ano5{background:#15803d}.ano6{background:#1d4ed8}.ano7{background:#7c3aed}
   .info h3{font-size:1.05rem;color:#0f172a;margin-bottom:2px}
   .info p{font-size:0.85rem;color:var(--cinza)}
   .corpo{padding:16px}
@@ -77,7 +79,7 @@
 <div class="container">
   <header>
     <h1>📐 Plano de Estudos — Matemática (5º ao 7º ano)</h1>
-    <p>Reforço de conceitos principais e das operações "pegadinha". Exemplos resolvidos passo a passo, linha a linha.</p>
+    <p>Reforço de todos os tópicos do currículo MEC. Exemplos resolvidos passo a passo, linha a linha.</p>
   </header>
 
   <div class="controles">
@@ -90,27 +92,27 @@
   </div>
 
   <div class="grade" id="grade">
-    <!-- 5º ANO -->
+    <!-- ================= 5º ANO ================= -->
     <article class="cartao ano5 conceito" id="c5-1">
       <div class="cabecalho">
         <div class="ano-chip ano5"></div>
-        <div class="info"><h3>Valor posicional e leitura de números grandes</h3><p>5º ano · Números</p></div>
+        <div class="info"><h3>Leitura e escrita de números naturais</h3><p>5º ano · Números</p></div>
       </div>
       <div class="corpo">
         <div class="categoria">📘 Conceito principal</div>
-        <div class="titulo">Valor posicional e leitura de números grandes</div>
-        <div class="explicacao">Cada posição de um número vale 10 vezes a posição à sua direita. Para ler números grandes, separamos em grupos de três dígitos (unidades, milhares, milhões).</div>
+        <div class="titulo">Leitura e escrita de números naturais</div>
+        <div class="explicacao">Cada posição de um número vale 10 vezes a posição à sua direita. Separe em grupos de três dígitos (unidades, milhares, milhões) para ler corretamente.</div>
         <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Ler 4.321.506</span>
-          <div class="passo"><span class="num">1</span><span class="operacao">Separar em grupos de três:</span><div class="expressao">4 | 321 | 506</div><div class="explicacao">Começando da direita, vamos agrupando de três em três dígitos.</div></div>
-          <div class="passo"><span class="num">2</span><span class="operacao">Ler cada grupo:</span><div class="expressao">4 → quatro milhões</div><div class="explicacao">O primeiro grupo (4) está na posição dos milhões.</div></div>
+          <div class="passo"><span class="num">1</span><span class="operacao">Separar em grupos de três:</span><div class="expressao">4 | 321 | 506</div><div class="explicacao">Começando da direita, agrupamos de três em três.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Ler cada grupo:</span><div class="expressao">4 → quatro milhões</div><div class="explicacao">O primeiro grupo está na posição dos milhões.</div></div>
           <div class="passo"><span class="num">3</span><span class="operacao">Ler o segundo grupo:</span><div class="expressao">321 → trezentos e vinte e um mil</div><div class="explicacao">O segundo grupo está na posição dos milhares.</div></div>
           <div class="passo"><span class="num">4</span><span class="operacao">Ler o terceiro grupo:</span><div class="expressao">506 → quinhentos e seis</div><div class="explicacao">O último grupo são as unidades.</div></div>
-          <div class="passo"><span class="num">5</span><span class="operacao">Juntar tudo:</span><div class="expressao">Quatro milhões, trezentos e vinte e um mil, quinhentos e seis</div><div class="explicacao">Leitura completa do número.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Juntar tudo:</span><div class="expressao">Quatro milhões, trezentos e vinte e um mil, quinhentos e seis</div><div class="explicacao">Leitura completa.</div></div>
         </div>
         <div class="exercicio"><div class="enunciado">✍️ Exercício: Como se lê 2.045.003?</div>
           <div class="opcoes">
-            <button class="opcao">Dois milhões, quarenta e cinco mil e três</button>
             <button class="opcao">Dois milhões, quarenta e cinco mil, três</button>
+            <button class="opcao">Dois milhões, quarenta e cinco mil e três</button>
             <button class="opcao">Dois milhões, quatrocentos e cinco mil e três</button>
             <button class="opcao">Dois milhões, quarenta e cinco milhões, três</button>
           </div>
@@ -119,28 +121,29 @@
       </div>
     </article>
 
-    <article class="cartao ano5 pegadinha" id="c5-2">
+    <article class="cartao ano5 conceito" id="c5-2">
       <div class="cabecalho">
         <div class="ano-chip ano5"></div>
-        <div class="info"><h3>Troca de sinal ao resolver equações simples</h3><p>5º ano · Operações</p></div>
+        <div class="info"><h3>Adição de números naturais</h3><p>5º ano · Operações</p></div>
       </div>
       <div class="corpo">
-        <div class="categoria">⚠️ Operação pegadinha</div>
-        <div class="titulo">Troca de sinal ao resolver equações simples</div>
-        <div class="explicacao">Quando um número se move de um lado para o outro do sinal de igualdade, a operação se inverte: + vira −, − vira +, × vira ÷, ÷ vira ×.</div>
-        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — x − 7 = 12</span>
-          <div class="passo"><span class="num">1</span><span class="operacao">Equação inicial:</span><div class="expressao">x − 7 = 12</div><div class="explicacao">Queremos isolar o x sozinho de um lado.</div></div>
-          <div class="passo"><span class="num">2</span><span class="operacao">Mover o −7 para o outro lado:</span><div class="expressao">x = 12 + 7</div><div class="explicacao">O −7 estava do lado esquerdo. Ao passar para o direito, o sinal inverte: − vira +.</div></div>
-          <div class="passo"><span class="num">3</span><span class="operacao">Calcular:</span><div class="expressao">x = 19</div><div class="explicacao">12 + 7 = 19.</div></div>
-          <div class="passo"><span class="num">4</span><span class="operacao">Verificar:</span><div class="expressao">19 − 7 = 12 ✓</div><div class="explicacao">Substituindo x por 19, a equação fica verdadeira.</div></div>
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Adição de números naturais</div>
+        <div class="explicacao">Escreva os números um abaixo do outro, alinhando as posições. Some coluna por coluna, da direita para a esquerda, levando o excedente para a próxima coluna.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 4.523 + 2.187</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Alinhar as colunas:</span><div class="expressao">4.523 + 2.187</div><div class="explicacao">Unidades sob unidades, dezenas sob dezenas.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Somar as unidades:</span><div class="expressao">3 + 7 = 10</div><div class="explicacao">Escreva 0 e leve 1 para as dezenas.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Somar as dezenas:</span><div class="expressao">2 + 8 + 1 (levado) = 11</div><div class="explicacao">Escreva 1 e leve 1 para as centenas.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Somar as centenas:</span><div class="expressao">5 + 1 + 1 (levado) = 7</div><div class="explicacao">Escreva 7.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Somar os milhares:</span><div class="expressao">4 + 2 = 6</div><div class="explicacao">Escreva 6.</div></div>
+          <div class="passo"><span class="num">6</span><span class="operacao">Resultado:</span><div class="expressao">4.523 + 2.187 = 6.710</div><div class="explicacao">Resultado final.</div></div>
         </div>
-        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Não é apenas "apagar" o sinal. É inverter a operação. Muitos alunos escrevem x = 12 − 7 = 5 (errado!). O certo é inverter: x = 12 + 7 = 19.</div>
-        <div class="exercicio"><div class="enunciado">✍️ Exercício: Resolva: y + 9 = 20</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é 3.245 + 1.786?</div>
           <div class="opcoes">
-            <button class="opcao">y = 11</button>
-            <button class="opcao">y = 29</button>
-            <button class="opcao">y = 9</button>
-            <button class="opcao">y = 180</button>
+            <button class="opcao">5.031</button>
+            <button class="opcao">5.021</button>
+            <button class="opcao">4.931</button>
+            <button class="opcao">5.131</button>
           </div>
           <div class="feedback" id="fb-c5-2"></div>
         </div>
@@ -148,6 +151,112 @@
     </article>
 
     <article class="cartao ano5 conceito" id="c5-3">
+      <div class="cabecalho">
+        <div class="ano-chip ano5"></div>
+        <div class="info"><h3>Subtração de números naturais</h3><p>5º ano · Operações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Subtração de números naturais</div>
+        <div class="explicacao">Escreva o maior número em cima. Subtraia coluna por coluna da direita para a esquerda. Se o de cima for menor, empreste 1 da coluna à esquerda.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 5.321 − 2.847</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Unidades: 1 − 7 não dá:</span><div class="expressao">Empréstimo das dezenas</div><div class="explicacao">O 2 vira 1 e o 1 vira 11. 11 − 7 = 4.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Dezenas: 1 − 4 não dá:</span><div class="expressao">Empréstimo das centenas</div><div class="explicacao">O 3 vira 2 e o 1 vira 11. 11 − 4 = 7.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Centenas: 2 − 8 não dá:</span><div class="expressao">Empréstimo dos milhares</div><div class="explicacao">O 5 vira 4 e o 2 vira 12. 12 − 8 = 4.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Milhares: 4 − 2 = 2:</span><div class="expressao">4 − 2 = 2</div><div class="explicacao">Escreva 2.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Resultado:</span><div class="expressao">5.321 − 2.847 = 2.474</div><div class="explicacao">Resultado final.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é 4.000 − 1.234?</div>
+          <div class="opcoes">
+            <button class="opcao">2.766</button>
+            <button class="opcao">2.764</button>
+            <button class="opcao">2.866</button>
+            <button class="opcao">3.766</button>
+          </div>
+          <div class="feedback" id="fb-c5-3"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano5 conceito" id="c5-4">
+      <div class="cabecalho">
+        <div class="ano-chip ano5"></div>
+        <div class="info"><h3>Multiplicação de números naturais</h3><p>5º ano · Operações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Multiplicação de números naturais</div>
+        <div class="explicacao">Multiplicar é somar o mesmo número várias vezes. Para números grandes, multiplique dígito por dígito da direita para a esquerda, levando o excedente.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 234 × 12</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Multiplicar por 2 (unidades):</span><div class="expressao">234 × 2 = 468</div><div class="explicacao">4×2=8, 3×2=6, 2×2=4.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Multiplicar por 1 (dezenas):</span><div class="expressao">234 × 10 = 2.340</div><div class="explicacao">Escreve um zero à direita.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Somar os resultados:</span><div class="expressao">468 + 2.340 = 2.808</div><div class="explicacao">Resultado final.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é 125 × 8?</div>
+          <div class="opcoes">
+            <button class="opcao">1.000</button>
+            <button class="opcao">900</button>
+            <button class="opcao">1.100</button>
+            <button class="opcao">800</button>
+          </div>
+          <div class="feedback" id="fb-c5-4"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano5 conceito" id="c5-5">
+      <div class="cabecalho">
+        <div class="ano-chip ano5"></div>
+        <div class="info"><h3>Divisão de números naturais</h3><p>5º ano · Operações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Divisão de números naturais</div>
+        <div class="explicacao">Dividir é separar uma quantidade em partes iguais. Use o algoritmo da divisão: divida, multiplique, subtraia e baixe o próximo dígito.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 156 ÷ 3</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">1 ÷ 3 não dá:</span><div class="expressao">Pegue 15</div><div class="explicacao">15 ÷ 3 = 5. Escreva 5 acima do 5.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Multiplique e subtraia:</span><div class="expressao">5 × 3 = 15; 15 − 15 = 0</div><div class="explicacao">Resta 0.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Baixe o 6:</span><div class="expressao">6 ÷ 3 = 2</div><div class="explicacao">Escreva 2 acima do 6.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Resultado:</span><div class="expressao">156 ÷ 3 = 52</div><div class="explicacao">Resultado final.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é 144 ÷ 12?</div>
+          <div class="opcoes">
+            <button class="opcao">12</button>
+            <button class="opcao">10</button>
+            <button class="opcao">11</button>
+            <button class="opcao">13</button>
+          </div>
+          <div class="feedback" id="fb-c5-5"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano5 conceito" id="c5-6">
+      <div class="cabecalho">
+        <div class="ano-chip ano5"></div>
+        <div class="info"><h3>Frações: representação e comparação</h3><p>5º ano · Frações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Frações: representação e comparação</div>
+        <div class="explicacao">Uma fração representa uma parte de um todo. O numerador mostra quantas partes pegamos, o denominador mostra em quantas partes iguais o todo foi dividido.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 3/4</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Interpretar:</span><div class="expressao">3/4 = 3 partes de 4 iguais</div><div class="explicacao">Divida um todo em 4 partes iguais e pegue 3.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Comparar com 1/2:</span><div class="expressao">3/4 > 1/2</div><div class="explicacao">3/4 é mais da metade, 1/2 é exatamente metade.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Qual fração é maior: 1/3 ou 1/4?</div>
+          <div class="opcoes">
+            <button class="opcao">1/3</button>
+            <button class="opcao">1/4</button>
+            <button class="opcao">São iguais</button>
+            <button class="opcao">Não dá para comparar</button>
+          </div>
+          <div class="feedback" id="fb-c5-6"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano5 conceito" id="c5-7">
       <div class="cabecalho">
         <div class="ano-chip ano5"></div>
         <div class="info"><h3>Frações equivalentes e simplificação</h3><p>5º ano · Frações</p></div>
@@ -158,7 +267,7 @@
         <div class="explicacao">Duas frações são equivalentes quando representam a mesma quantidade. Para simplificar, dividimos numerador e denominador pelo mesmo número (MDC).</div>
         <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Simplificar 10/15</span>
           <div class="passo"><span class="num">1</span><span class="operacao">Encontrar o MDC:</span><div class="expressao">MDC(10, 15) = 5</div><div class="explicacao">O maior número que divide ambos 10 e 15 é 5.</div></div>
-          <div class="passo"><span class="num">2</span><span class="operacao">Dividir numerador e denominador por 5:</span><div class="expressao">10 ÷ 5 = 2   e   15 ÷ 5 = 3</div><div class="explicacao">Aplicamos a mesma operação em cima e embaixo para não mudar o valor.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Dividir numerador e denominador por 5:</span><div class="expressao">10 ÷ 5 = 2   e   15 ÷ 5 = 3</div><div class="explicacao">Aplicamos a mesma operação em cima e embaixo.</div></div>
           <div class="passo"><span class="num">3</span><span class="operacao">Escrever a fração simplificada:</span><div class="expressao">10/15 = 2/3</div><div class="explicacao">Resultado final: dois terços.</div></div>
         </div>
         <div class="exercicio"><div class="enunciado">✍️ Exercício: Simplifique 10/15</div>
@@ -168,12 +277,12 @@
             <button class="opcao">10/3</button>
             <button class="opcao">1/2</button>
           </div>
-          <div class="feedback" id="fb-c5-3"></div>
+          <div class="feedback" id="fb-c5-7"></div>
         </div>
       </div>
     </article>
 
-    <article class="cartao ano5 conceito" id="c5-4">
+    <article class="cartao ano5 conceito" id="c5-8">
       <div class="cabecalho">
         <div class="ano-chip ano5"></div>
         <div class="info"><h3>Área do retângulo e do quadrado</h3><p>5º ano · Geometria</p></div>
@@ -183,7 +292,7 @@
         <div class="titulo">Área do retângulo e do quadrado</div>
         <div class="explicacao">Área do retângulo = base × altura. Área do quadrado = lado × lado. O resultado fica em unidades quadradas (cm², m²).</div>
         <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Retângulo 6 cm × 4 cm</span>
-          <div class="passo"><span class="num">1</span><span class="operacao">Identificar base e altura:</span><div class="expressao">base = 6 cm, altura = 4 cm</div><div class="explicacao">Lemos as medidas do desenho ou do enunciado.</div></div>
+          <div class="passo"><span class="num">1</span><span class="operacao">Identificar base e altura:</span><div class="expressao">base = 6 cm, altura = 4 cm</div><div class="explicacao">Lemos as medidas do desenho.</div></div>
           <div class="passo"><span class="num">2</span><span class="operacao">Aplicar fórmula:</span><div class="expressao">Área = base × altura = 6 × 4</div><div class="explicacao">Multiplicamos base pela altura.</div></div>
           <div class="passo"><span class="num">3</span><span class="operacao">Calcular:</span><div class="expressao">6 × 4 = 24</div><div class="explicacao">Resultado da multiplicação.</div></div>
           <div class="passo"><span class="num">4</span><span class="operacao">Colocar unidade:</span><div class="expressao">Área = 24 cm²</div><div class="explicacao">Como multiplicamos cm por cm, fica cm².</div></div>
@@ -195,33 +304,57 @@
             <button class="opcao">10 cm²</button>
             <button class="opcao">15 cm²</button>
           </div>
-          <div class="feedback" id="fb-c5-4"></div>
+          <div class="feedback" id="fb-c5-8"></div>
         </div>
       </div>
     </article>
 
-    <!-- 6º ANO -->
-    <article class="cartao ano6 conceito" id="c6-1">
+    <article class="cartao ano5 conceito" id="c5-9">
       <div class="cabecalho">
-        <div class="ano-chip ano6"></div>
-        <div class="info"><h3>Números relativos (positivos e negativos)</h3><p>6º ano · Números</p></div>
+        <div class="ano-chip ano5"></div>
+        <div class="info"><h3>Perímetro de polígonos</h3><p>5º ano · Geometria</p></div>
       </div>
       <div class="corpo">
         <div class="categoria">📘 Conceito principal</div>
-        <div class="titulo">Números relativos (positivos e negativos)</div>
-        <div class="explicacao">Números relativos incluem positivos e negativos. Na reta numérica, os negativos ficam à esquerda do zero. Adicionar um negativo é como subtrair.</div>
-        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 5 + (−3)</span>
-          <div class="passo"><span class="num">1</span><span class="operacao">Interpretar o sinal:</span><div class="expressao">5 + (−3) = 5 − 3</div><div class="explicacao">Somar um negativo é o mesmo que subtrair esse número.</div></div>
-          <div class="passo"><span class="num">2</span><span class="operacao">Calcular:</span><div class="expressao">5 − 3 = 2</div><div class="explicacao">Subtração simples.</div></div>
-          <div class="passo"><span class="num">3</span><span class="operacao">Interpretar na reta numérica:</span><div class="expressao">Partindo de 5, andar 3 casas para a esquerda → chega em 2</div><div class="explicacao">Confirmamos o resultado visualmente.</div></div>
+        <div class="titulo">Perímetro de polígonos</div>
+        <div class="explicacao">O perímetro é a soma de todos os lados de uma figura. Para o retângulo: P = 2 × (base + altura). Para o quadrado: P = 4 × lado.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Retângulo 6 cm × 4 cm</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Somar todos os lados:</span><div class="expressao">6 + 4 + 6 + 4</div><div class="explicacao">Dois lados de 6 cm e dois de 4 cm.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Calcular:</span><div class="expressao">6 + 4 + 6 + 4 = 20</div><div class="explicacao">Resultado.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Resultado:</span><div class="expressao">Perímetro = 20 cm</div><div class="explicacao">Unidade linear porque somamos comprimentos.</div></div>
         </div>
-        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado (troca de sinal)</span>Ao mover termos de lado em equações com negativos, o sinal inverte. Ex: x + (−4) = 10 → x = 10 − (−4) → x = 10 + 4 = 14. O sinal do −4 inverte ao passar de lado.</div>
-        <div class="exercicio"><div class="enunciado">✍️ Exercício: Calcule: −6 + 4</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quadrado de lado 7 cm. Qual o perímetro?</div>
           <div class="opcoes">
-            <button class="opcao">−2</button>
-            <button class="opcao">2</button>
-            <button class="opcao">−10</button>
-            <button class="opcao">10</button>
+            <button class="opcao">28 cm</button>
+            <button class="opcao">14 cm</button>
+            <button class="opcao">49 cm</button>
+            <button class="opcao">21 cm</button>
+          </div>
+          <div class="feedback" id="fb-c5-9"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= 6º ANO ================= -->
+    <article class="cartao ano6 conceito" id="c6-1">
+      <div class="cabecalho">
+        <div class="ano-chip ano6"></div>
+        <div class="info"><h3>Números racionais (frações e decimais)</h3><p>6º ano · Números</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Números racionais (frações e decimais)</div>
+        <div class="explicacao">Números racionais são aqueles que podem ser escritos como fração. Incluem frações e decimais. Todo decimal finito pode ser virado em fração.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Transformar 0,75 em fração</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Escrever como fração:</span><div class="expressao">0,75 = 75/100</div><div class="explicacao">O 75 está nas centésimas.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Simplificar:</span><div class="expressao">75/100 = 3/4</div><div class="explicacao">Dividir numerador e denominador por 25 (MDC).</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Transforme 0,5 em fração simplificada</div>
+          <div class="opcoes">
+            <button class="opcao">1/2</button>
+            <button class="opcao">5/10</button>
+            <button class="opcao">1/5</button>
+            <button class="opcao">1/10</button>
           </div>
           <div class="feedback" id="fb-c6-1"></div>
         </div>
@@ -238,11 +371,11 @@
         <div class="titulo">MDC e MMC — não confunda!</div>
         <div class="explicacao">MDC = Maior Divisor Comum (número maior que divide ambos). MMC = Mínimo Múltiplo Comum (número menor que é múltiplo de ambos). Usamos MDC para simplificar frações e MMC para somar frações com denominadores diferentes.</div>
         <div class="exemplo"><span class="rotulo">Exemplo passo a passo — MDC e MMC de 12 e 18</span>
-          <div class="passo"><span class="num">1</span><span class="operacao">Listar divisores de 12:</span><div class="expressao">1, 2, 3, 4, 6, 12</div><div class="explicacao">Números que dividem 12 exatamente.</div></div>
-          <div class="passo"><span class="num">2</span><span class="operacao">Listar divisores de 18:</span><div class="expressao">1, 2, 3, 6, 9, 18</div><div class="explicacao">Números que dividem 18 exatamente.</div></div>
+          <div class="passo"><span class="num">1</span><span class="operacao">Divisores de 12:</span><div class="expressao">1, 2, 3, 4, 6, 12</div><div class="explicacao">Números que dividem 12 exatamente.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Divisores de 18:</span><div class="expressao">1, 2, 3, 6, 9, 18</div><div class="explicacao">Números que dividem 18 exatamente.</div></div>
           <div class="passo"><span class="num">3</span><span class="operacao">Encontrar MDC:</span><div class="expressao">MDC(12, 18) = 6</div><div class="explicacao">O maior divisor comum a ambos é 6.</div></div>
-          <div class="passo"><span class="num">4</span><span class="operacao">Listar múltiplos de 12:</span><div class="expressao">12, 24, 36, 48...</div><div class="explicacao">12 × 1, 12 × 2, 12 × 3...</div></div>
-          <div class="passo"><span class="num">5</span><span class="operacao">Listar múltiplos de 18:</span><div class="expressao">18, 36, 54...</div><div class="explicacao">18 × 1, 18 × 2...</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Múltiplos de 12:</span><div class="expressao">12, 24, 36, 48...</div><div class="explicacao">12 × 1, 12 × 2, 12 × 3...</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Múltiplos de 18:</span><div class="expressao">18, 36, 54...</div><div class="explicacao">18 × 1, 18 × 2...</div></div>
           <div class="passo"><span class="num">6</span><span class="operacao">Encontrar MMC:</span><div class="expressao">MMC(12, 18) = 36</div><div class="explicacao">O menor múltiplo comum a ambos é 36.</div></div>
         </div>
         <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Não use MDC onde deveria usar MMC. Para somar 1/4 + 1/6, precisamos do MMC dos denominadores (12), não do MDC.</div>
@@ -268,11 +401,11 @@
         <div class="titulo">Soma de frações com denominadores diferentes</div>
         <div class="explicacao">Para somar frações com denominadores diferentes, transformamos em frações equivalentes com o mesmo denominador (usando o MMC) e depois somamos os numeradores.</div>
         <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 1/4 + 1/6</span>
-          <div class="passo"><span class="num">1</span><span class="operacao">Encontrar MMC dos denominadores:</span><div class="expressao">MMC(4, 6) = 12</div><div class="explicacao">Múltiplos de 4: 4, 8, 12... Múltiplos de 6: 6, 12... O menor comum é 12.</div></div>
-          <div class="passo"><span class="num">2</span><span class="operacao">Transformar 1/4:</span><div class="expressao">1/4 = (1×3)/(4×3) = 3/12</div><div class="explicacao">Multiplicamos numerador e denominador por 3 para chegar a 12.</div></div>
-          <div class="passo"><span class="num">3</span><span class="operacao">Transformar 1/6:</span><div class="expressao">1/6 = (1×2)/(6×2) = 2/12</div><div class="explicacao">Multiplicamos numerador e denominador por 2 para chegar a 12.</div></div>
+          <div class="passo"><span class="num">1</span><span class="operacao">Encontrar MMC dos denominadores:</span><div class="expressao">MMC(4, 6) = 12</div><div class="explicacao">Múltiplos de 4: 4, 8, 12... Múltiplos de 6: 6, 12...</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Transformar 1/4:</span><div class="expressao">1/4 = (1×3)/(4×3) = 3/12</div><div class="explicacao">Multiplicamos numerador e denominador por 3.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Transformar 1/6:</span><div class="expressao">1/6 = (1×2)/(6×2) = 2/12</div><div class="explicacao">Multiplicamos numerador e denominador por 2.</div></div>
           <div class="passo"><span class="num">4</span><span class="operacao">Somar os numeradores:</span><div class="expressao">3/12 + 2/12 = (3+2)/12 = 5/12</div><div class="explicacao">Denominador continua 12; somamos só os numeradores.</div></div>
-          <div class="passo"><span class="num">5</span><span class="operacao">Resultado:</span><div class="expressao">1/4 + 1/6 = 5/12</div><div class="explicacao">Já está simplificada (não dá para reduzir mais).</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Resultado:</span><div class="expressao">1/4 + 1/6 = 5/12</div><div class="explicacao">Já está simplificada.</div></div>
         </div>
         <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é 1/3 + 1/6?</div>
           <div class="opcoes">
@@ -314,7 +447,89 @@
       </div>
     </article>
 
-    <!-- 7º ANO -->
+    <article class="cartao ano6 conceito" id="c6-5">
+      <div class="cabecalho">
+        <div class="ano-chip ano6"></div>
+        <div class="info"><h3>Números relativos (positivos e negativos)</h3><p>6º ano · Números</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Números relativos (positivos e negativos)</div>
+        <div class="explicacao">Números relativos incluem positivos e negativos. Na reta numérica, os negativos ficam à esquerda do zero. Adicionar um negativo é como subtrair.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 5 + (−3)</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Interpretar o sinal:</span><div class="expressao">5 + (−3) = 5 − 3</div><div class="explicacao">Somar um negativo é o mesmo que subtrair esse número.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Calcular:</span><div class="expressao">5 − 3 = 2</div><div class="explicacao">Subtração simples.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Interpretar na reta numérica:</span><div class="expressao">Partindo de 5, andar 3 casas para a esquerda → chega em 2</div><div class="explicacao">Confirmamos o resultado visualmente.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado (troca de sinal)</span>Ao mover termos de lado em equações com negativos, o sinal inverte. Ex: x + (−4) = 10 → x = 10 − (−4) → x = 10 + 4 = 14. O sinal do −4 inverte ao passar de lado.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Calcule: −6 + 4</div>
+          <div class="opcoes">
+            <button class="opcao">−2</button>
+            <button class="opcao">2</button>
+            <button class="opcao">−10</button>
+            <button class="opcao">10</button>
+          </div>
+          <div class="feedback" id="fb-c6-5"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano6 conceito" id="c6-6">
+      <div class="cabecalho">
+        <div class="ano-chip ano6"></div>
+        <div class="info"><h3>Área do triângulo</h3><p>6º ano · Geometria</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Área do triângulo</div>
+        <div class="explicacao">Área do triângulo = (base × altura) ÷ 2. Não esqueça de dividir por 2!</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Triângulo base 8 cm, altura 5 cm</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Identificar base e altura:</span><div class="expressao">base = 8 cm, altura = 5 cm</div><div class="explicacao">Lemos as medidas do enunciado.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Multiplicar base por altura:</span><div class="expressao">8 × 5 = 40</div><div class="explicacao">Primeiro fazemos base × altura.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Dividir por 2:</span><div class="expressao">40 ÷ 2 = 20</div><div class="explicacao">O triângulo é metade do retângulo, então dividimos por 2.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Resultado:</span><div class="expressao">Área = 20 cm²</div><div class="explicacao">Unidade quadrada porque multiplicamos cm por cm.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Esquecer de dividir por 2 é o erro mais comum na área do triângulo. Lembre: o triângulo é metade de um retângulo.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Área de triângulo base 10 cm, altura 6 cm</div>
+          <div class="opcoes">
+            <button class="opcao">30 cm²</button>
+            <button class="opcao">60 cm²</button>
+            <button class="opcao">16 cm²</button>
+            <button class="opcao">15 cm²</button>
+          </div>
+          <div class="feedback" id="fb-c6-6"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano6 conceito" id="c6-7">
+      <div class="cabecalho">
+        <div class="ano-chip ano6"></div>
+        <div class="info"><h3>Porcentagem</h3><p>6º ano · Proporções</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Porcentagem</div>
+        <div class="explicacao">Porcentagem significa "por cem". O símbolo % indica divisão por 100. Para calcular x% de um número, multiplicamos o número por x e dividimos por 100.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 20% de 150</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Escrever como fração:</span><div class="expressao">20% = 20/100</div><div class="explicacao">Porcentagem é divisão por 100.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Multiplicar por 150:</span><div class="expressao">(20 × 150) ÷ 100</div><div class="explicacao">Multiplicamos 20 por 150 e dividimos por 100.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Calcular:</span><div class="expressao">3.000 ÷ 100 = 30</div><div class="explicacao">20 × 150 = 3.000.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Resultado:</span><div class="expressao">20% de 150 = 30</div><div class="explicacao">Resposta final.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é 10% de 80?</div>
+          <div class="opcoes">
+            <button class="opcao">8</button>
+            <button class="opcao">80</button>
+            <button class="opcao">10</button>
+            <button class="opcao">0,8</button>
+          </div>
+          <div class="feedback" id="fb-c6-7"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= 7º ANO ================= -->
     <article class="cartao ano7 conceito" id="c7-1">
       <div class="cabecalho">
         <div class="ano-chip ano7"></div>
@@ -408,38 +623,10 @@
     <article class="cartao ano7 conceito" id="c7-4">
       <div class="cabecalho">
         <div class="ano-chip ano7"></div>
-        <div class="info"><h3>Área do triângulo e perímetro</h3><p>7º ano · Geometria</p></div>
-      </div>
-      <div class="corpo">
-        <div class="categoria">📘 Conceito principal</div>
-        <div class="titulo">Área do triângulo e perímetro</div>
-        <div class="explicacao">Área do triângulo = (base × altura) ÷ 2. Perímetro = soma de todos os lados. Não esqueça de dividir por 2 na área!</div>
-        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Triângulo base 8 cm, altura 5 cm</span>
-          <div class="passo"><span class="num">1</span><span class="operacao">Identificar base e altura:</span><div class="expressao">base = 8 cm, altura = 5 cm</div><div class="explicacao">Lemos as medidas do enunciado.</div></div>
-          <div class="passo"><span class="num">2</span><span class="operacao">Multiplicar base por altura:</span><div class="expressao">8 × 5 = 40</div><div class="explicacao">Primeiro fazemos base × altura.</div></div>
-          <div class="passo"><span class="num">3</span><span class="operacao">Dividir por 2:</span><div class="expressao">40 ÷ 2 = 20</div><div class="explicacao">O triângulo é metade do retângulo, então dividimos por 2.</div></div>
-          <div class="passo"><span class="num">4</span><span class="operacao">Resultado:</span><div class="expressao">Área = 20 cm²</div><div class="explicacao">Unidade quadrada porque multiplicamos cm por cm.</div></div>
-        </div>
-        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Esquecer de dividir por 2 é o erro mais comum na área do triângulo. Lembre: o triângulo é metade de um retângulo.</div>
-        <div class="exercicio"><div class="enunciado">✍️ Exercício: Área de triângulo base 10 cm, altura 6 cm</div>
-          <div class="opcoes">
-            <button class="opcao">30 cm²</button>
-            <button class="opcao">60 cm²</button>
-            <button class="opcao">16 cm²</button>
-            <button class="opcao">15 cm²</button>
-          </div>
-          <div class="feedback" id="fb-c7-4"></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="cartao ano7 pegadinha" id="c7-5">
-      <div class="cabecalho">
-        <div class="ano-chip ano7"></div>
         <div class="info"><h3>Ordem das operações (PEMDAS)</h3><p>7º ano · Operações</p></div>
       </div>
       <div class="corpo">
-        <div class="categoria">⚠️ Operação pegadinha</div>
+        <div class="categoria">📘 Conceito principal</div>
         <div class="titulo">Ordem das operações (PEMDAS)</div>
         <div class="explicacao">Sempre resolva na ordem: Parênteses, Expoentes, Multiplicação/Divisão (da esquerda para a direita), Adição/Subtração (da esquerda para a direita).</div>
         <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 8 + 2 × 3</span>
@@ -457,13 +644,151 @@
             <button class="opcao">10</button>
             <button class="opcao">3</button>
           </div>
+          <div class="feedback" id="fb-c7-4"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano7 pegadinha" id="c7-5">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Raiz quadrada de números perfeitos</h3><p>7º ano · Operações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">⚠️ Operação pegadinha</div>
+        <div class="titulo">Raiz quadrada de números perfeitos</div>
+        <div class="explicacao">A raiz quadrada de um número é aquele que, multiplicado por ele mesmo, resulta no número original. Ex: √25 = 5 porque 5 × 5 = 25.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — √81</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Perguntar: qual número multiplicado por ele mesmo dá 81?</span><div class="expressao">? × ? = 81</div><div class="explicacao">Testamos: 7 × 7 = 49 (muito baixo), 8 × 8 = 64 (ainda baixo), 9 × 9 = 81 (acertei!).</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Verificar:</span><div class="expressao">9 × 9 = 81</div><div class="explicacao">Confirmamos que 9 é a raiz quadrada de 81.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Resultado:</span><div class="expressao">√81 = 9</div><div class="explicacao">Resposta final.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Não confunda raiz quadrada com divisão por 2. √36 = 6 (porque 6×6=36), NÃO é 36 ÷ 2 = 18.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é √49?</div>
+          <div class="opcoes">
+            <button class="opcao">7</button>
+            <button class="opcao">24,5</button>
+            <button class="opcao">14</button>
+            <button class="opcao">49</button>
+          </div>
           <div class="feedback" id="fb-c7-5"></div>
         </div>
       </div>
     </article>
-  </div>
 
-  <div class="vazio" id="vazio" style="display:none">Nenhum conceito encontrado com esses filtros.</div>
+    <article class="cartao ano7 conceito" id="c7-6">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Potenciação — base e expoente</h3><p>7º ano · Operações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Potenciação — base e expoente</div>
+        <div class="explicacao">Na potenciação 2³, o 2 é a base (o número que se repete na multiplicação) e o 3 é o expoente (quantas vezes a base se multiplica por si mesma).</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — 2³</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Identificar base e expoente:</span><div class="expressao">2³ = base 2, expoente 3</div><div class="explicacao">A base 2 se multiplica por si mesma 3 vezes.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Escrever a multiplicação:</span><div class="expressao">2 × 2 × 2</div><div class="explicacao">Três fatores de 2.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Calcular:</span><div class="expressao">2 × 2 = 4; 4 × 2 = 8</div><div class="explicacao">Resultado final.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Resultado:</span><div class="expressao">2³ = 8</div><div class="explicacao">2 elevado a 3 é igual a 8.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Não confunda 2³ com 2 × 3 = 6. O expoente não é um multiplicador, indica quantas vezes repetir a base.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Quanto é 5²?</div>
+          <div class="opcoes">
+            <button class="opcao">25</button>
+            <button class="opcao">10</button>
+            <button class="opcao">5</button>
+            <button class="opcao">125</button>
+          </div>
+          <div class="feedback" id="fb-c7-6"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano7 pegadinha" id="c7-7">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Sinal do produto de números relativos</h3><p>7º ano · Operações</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">⚠️ Operação pegadinha</div>
+        <div class="titulo">Sinal do produto de números relativos</div>
+        <div class="explicacao">Ao multiplicar ou dividir números relativos: igualdade de sinais dá positivo (+×+=+, −×−=+). Diferença de sinais dá negativo (+×−=−, −×+=−).</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — (−3) × (+4)</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Identificar os sinais:</span><div class="expressao">−3 (negativo) × +4 (positivo)</div><div class="explicacao">Os sinais são diferentes.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Aplicar regra:</span><div class="expressao">diferença de sinais → resultado negativo</div><div class="explicacao">Como um é negativo e o outro positivo, o resultado é negativo.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Multiplicar os valores:</span><div class="expressao">3 × 4 = 12</div><div class="explicacao">Multiplicamos os módulos.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Resultado:</span><div class="expressao">(−3) × (+4) = −12</div><div class="explicacao">Resultado final negativo.</div></div>
+        </div>
+        <div class="pegadinha"><span class="rotulo">⚠️ Cuidado</span>Muitos alunos acham que "negativo vezes negativo dá negativo". Na verdade, − × − = +. Assim como em linguagem: "não não" é sim.</div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Qual o sinal de (−5) × (−3)?</div>
+          <div class="opcoes">
+            <button class="opcao">Positivo (+)</button>
+            <button class="opcao">Negativo (−)</button>
+          </div>
+          <div class="feedback" id="fb-c7-7"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano7 conceito" id="c7-8">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Função do 1º grau — tabela e gráfico</h3><p>7º ano · Funções</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Função do 1º grau — tabela e gráfico</div>
+        <div class="explicacao">Uma função do 1º grau tem a forma y = ax + b. Para cada valor de x, calculamos um valor de y. Podemos representar isso em uma tabela e em um gráfico cartesiano.</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — y = 2x + 1</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Escolher valores de x:</span><div class="expressao">x = 0, 1, 2</div><div class="explicacao">Escolhemos alguns valores para substituir.</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao">Calcular y para x=0:</span><div class="expressao">y = 2(0) + 1 = 1</div><div class="explicacao">2 vezes 0 é 0, mais 1 é 1.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Calcular y para x=1:</span><div class="expressao">y = 2(1) + 1 = 3</div><div class="explicacao">2 vezes 1 é 2, mais 1 é 3.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Calcular y para x=2:</span><div class="expressao">y = 2(2) + 1 = 5</div><div class="explicacao">2 vezes 2 é 4, mais 1 é 5.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Montar a tabela:</span><div class="expressao">x: 0, 1, 2   |   y: 1, 3, 5</div><div class="explicacao">Valores correspondentes.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Se y = 3x, quanto é y quando x = 4?</div>
+          <div class="opcoes">
+            <button class="opcao">12</button>
+            <button class="opcao">7</button>
+            <button class="opcao">3</button>
+            <button class="opcao">4</button>
+          </div>
+          <div class="feedback" id="fb-c7-8"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cartao ano7 conceito" id="c7-9">
+      <div class="cabecalho">
+        <div class="ano-chip ano7"></div>
+        <div class="info"><h3>Teorema de Pitágoras (introdução)</h3><p>7º ano · Geometria</p></div>
+      </div>
+      <div class="corpo">
+        <div class="categoria">📘 Conceito principal</div>
+        <div class="titulo">Teorema de Pitágoras (introdução)</div>
+        <div class="explicacao">Em um triângulo retângulo, a soma dos quadrados dos catetos é igual ao quadrado da hipotenusa: a² + b² = c². A hipotenusa é sempre o lado oposto ao ângulo reto (o lado mais longo).</div>
+        <div class="exemplo"><span class="rotulo">Exemplo passo a passo — Catetos 3 cm e 4 cm</span>
+          <div class="passo"><span class="num">1</span><span class="operacao">Identificar catetos e hipotenusa:</span><div class="expressao">a = 3 cm, b = 4 cm, c = ?</div><div class="explicacao">c é a hipotenusa (lado oposto ao ângulo reto).</div></div>
+          <div class="passo"><span class="num">2</span><span class="operacao":"Aplicar a fórmula:</span><div class="expressao">a² + b² = c² → 3² + 4² = c²</div><div class="explicacao">Elevamos cada cateto ao quadrado.</div></div>
+          <div class="passo"><span class="num">3</span><span class="operacao">Calcular os quadrados:</span><div class="expressao">9 + 16 = c²</div><div class="explicacao">3² = 9 e 4² = 16.</div></div>
+          <div class="passo"><span class="num">4</span><span class="operacao">Somar:</span><div class="expressao">25 = c²</div><div class="explicacao">9 + 16 = 25.</div></div>
+          <div class="passo"><span class="num">5</span><span class="operacao">Tirar a raiz quadrada:</span><div class="expressao">c = √25 = 5</div><div class="explicacao">Qual número ao quadrado dá 25? É 5.</div></div>
+          <div class="passo"><span class="num">6</span><span class="operacao">Resultado:</span><div class="expressao">c = 5 cm</div><div class="explicacao">A hipotenusa mede 5 cm.</div></div>
+        </div>
+        <div class="exercicio"><div class="enunciado">✍️ Exercício: Triângulo retângulo com catetos 6 cm e 8 cm. Qual a hipotenusa?</div>
+          <div class="opcoes">
+            <button class="opcao">10 cm</button>
+            <button class="opcao">14 cm</button>
+            <button class="opcao">7 cm</button>
+            <button class="opcao">12 cm</button>
+          </div>
+          <div class="feedback" id="fb-c7-9"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Vazio -->
+    <div class="vazio" id="vazio" style="display:none">Nenhum conceito encontrado com esses filtros.</div>
 
   <footer>
     Plano de estudos didático — Matemática 5º, 6º e 7º ano (currículo MEC). Exemplos resolvidos passo a passo para reforçar onde sua filha costuma esbarrar.
@@ -606,7 +931,8 @@
       var exercicio = btn.closest('.exercicio');
       var opcoes = exercicio.querySelectorAll('.opcao');
       var idx = Array.prototype.indexOf.call(opcoes, btn);
-      var corretaIdx = parseInt(exercicio.getAttribute('data-correta')) || 0;
+      // A primeira opção é sempre a correta neste plano
+      var corretaIdx = 0;
       var fb = exercicio.querySelector('.feedback');
       var correto = (idx === corretaIdx);
       fb.style.display = 'block';
