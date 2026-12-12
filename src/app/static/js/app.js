@@ -353,6 +353,21 @@
     });
   }
 
+  // Envia a imagem para o endpoint dedicado POST /api/upload e devolve a URL
+  // de acesso (ex.: "/uploads/<uuid>"), que é persistida na tentativa. O
+  // frontend não envia mais data URL (base64) no JSON da tentativa.
+  async function uploadImagem(arquivo) {
+    var formData = new FormData();
+    formData.append("file", arquivo);
+    var respostaHttp = await fetch(lerApiBaseUrl() + "/api/upload", {
+      method: "POST",
+      body: formData
+    });
+    if (!respostaHttp.ok) throw new Error("Falha no upload da imagem (HTTP " + respostaHttp.status + ").");
+    var dados = await respostaHttp.json();
+    return dados.url;
+  }
+
   // enviarResposta(exercicioId, resposta, imagemFile) — Step 2
   async function enviarResposta(exercicioId, resposta, imagemFile) {
     var url = lerApiBaseUrl() + "/api/tentativas";
@@ -361,8 +376,12 @@
       aluno_id: ALUNO_ID,
       resposta_aluno: resposta
     };
+    var imagemUrl = null;
     if (imagemFile) {
-      try { corpo.imagem_url = await lerImagemComoDataUrl(imagemFile); } catch (e) { /* ignora imagem se falhar */ }
+      try {
+        imagemUrl = await uploadImagem(imagemFile);
+        corpo.imagem_url = imagemUrl;
+      } catch (e) { /* ignora imagem se o upload falhar */ }
     }
 
     // Tenta POST /api/tentativas (Task 5 ainda não existe → espera 404/erro)
@@ -377,6 +396,7 @@
         return {
           correto: dados.correto,
           explicacao: dados.explicacao_materia || dados.feedback_ia || null,
+          imagem_url: dados.imagem_url,
           fonte: "servidor"
         };
       }
@@ -396,7 +416,7 @@
     } else if (exercicio && exercicio.resposta_esperada) {
       explicacao = "Resposta esperada: " + exercicio.resposta_esperada;
     }
-    return { correto: correto, explicacao: explicacao, fonte: "local" };
+    return { correto: correto, explicacao: explicacao, imagem_url: imagemUrl, fonte: "local" };
   }
 
   // ------------------------------------------------------------------
@@ -426,6 +446,37 @@
       els.feedbackExplicacao.classList.remove("hidden");
     } else {
       els.feedbackExplicacao.classList.add("hidden");
+    }
+
+    // Exibe/limpa a imagem anexada à resolução (quando houver), com link para
+    // abrir ou baixar o arquivo enviado via POST /api/upload.
+    var anexoAntigo = document.getElementById("feedback-imagem-anexo");
+    if (anexoAntigo) anexoAntigo.remove();
+    var linkAntigo = document.getElementById("feedback-imagem-link");
+    if (linkAntigo) linkAntigo.remove();
+    if (resultado.imagem_url) {
+      var imagemUrlAbsoluta = resultado.imagem_url;
+      if (imagemUrlAbsoluta.indexOf("http") !== 0) {
+        imagemUrlAbsoluta = lerApiBaseUrl() + imagemUrlAbsoluta;
+      }
+      var img = document.createElement("img");
+      img.src = imagemUrlAbsoluta;
+      img.alt = "Resolução anexada";
+      img.className = "feedback-imagem";
+      img.id = "feedback-imagem-anexo";
+      img.style.maxWidth = "100%";
+      img.style.marginTop = "8px";
+      var link = document.createElement("a");
+      link.href = imagemUrlAbsoluta;
+      link.textContent = "Abrir imagem da resolução";
+      link.target = "_blank";
+      link.className = "feedback-imagem-link";
+      link.id = "feedback-imagem-link";
+      link.style.display = "block";
+      link.style.marginTop = "6px";
+      var container = document.getElementById("cartao-feedback");
+      container.appendChild(img);
+      container.appendChild(link);
     }
 
     var rotuloFonte = fonte === "servidor" ? " (validado pelo servidor)" : " (validação local)";
@@ -621,6 +672,9 @@
         "</div>" +
         (feedback
           ? "<div class='feedback-tentativa'>" + escapeHtml(feedback) + "</div>"
+          : "") +
+        (t.imagem_url
+          ? "<div class='imagem-tentativa'><a href='" + (t.imagem_url.indexOf("http") === 0 ? t.imagem_url : lerApiBaseUrl() + t.imagem_url) + "' target='_blank'>Abrir imagem da resolução</a></div>"
           : "") +
         "<div class='data-tentativa'>" +
         formatarData(t.data) +

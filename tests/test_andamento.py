@@ -26,7 +26,9 @@ def test_resumo_andamento(db):
 
 def test_resumo_andamento_reflete_tentativas_registradas(db):
     """O resumo deve refletir as tentativas do aluno padrão, independentemente
-    de dados já existentes no banco (delta em relação ao estado anterior)."""
+    de dados já existentes no banco (delta em relação ao estado anterior).
+    total_exercicios conta exercícios distintos (exercicio_id), não o número
+    bruto de tentativas."""
     antes = client.get("/api/andamento").json()
     for chave in ("total_exercicios", "acertos", "erros", "porcentagem"):
         assert chave in antes
@@ -36,7 +38,7 @@ def test_resumo_andamento_reflete_tentativas_registradas(db):
     client.post("/api/tentativas", json={"exercicio_id": ex.id, "resposta_aluno": "5"})
 
     depois = client.get("/api/andamento").json()
-    assert depois["total_exercicios"] == antes["total_exercicios"] + 2
+    assert depois["total_exercicios"] == antes["total_exercicios"] + 1
     assert depois["acertos"] == antes["acertos"] + 1
     assert depois["erros"] == antes["erros"] + 1
     assert depois["porcentagem"] == round(

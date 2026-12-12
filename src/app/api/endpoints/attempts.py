@@ -21,7 +21,7 @@ from app.schemas import (
     TentativaOut,
     TentativaResultado,
 )
-from app.services.llm import avaliar_resolucao
+from app.services.llm import avaliar_resolucao, _chave_configurada
 
 router = APIRouter(tags=["tentativas"])
 
@@ -72,7 +72,13 @@ def registrar_tentativa(dados: TentativaCreate, db: Session = Depends(get_db)):
         avaliacao = avaliar_resolucao(exercicio.enunciado, dados.resposta_aluno)
         feedback_ia = avaliacao.get("feedback")
         explicacao_materia = avaliacao.get("explicacao_materia")
-        if feedback_ia:
+        # Anexa o diagnóstico da IA ao feedback do aluno apenas quando a chave
+        # está configurada e a chamada efetivamente retornou um diagnóstico real
+        # (não a mensagem de infraestrutura "IA indisponível: ..."). Sem chave,
+        # o feedback do aluno fica apenas com o resultado determinístico. O
+        # feedback_ia continua sendo persistido no registro da Tentativa para o
+        # painel de progresso.
+        if _chave_configurada() and feedback_ia and not str(feedback_ia).startswith("IA indisponível:"):
             feedback = f"{feedback} {feedback_ia}".strip()
     except Exception:
         feedback_ia = None
@@ -154,7 +160,7 @@ def resumo_andamento(
         .filter(Tentativa.aluno_id == aluno_id)
         .all()
     )
-    total_exercicios = len(tentativas)
+    total_exercicios = len({t.exercicio_id for t in tentativas})
     acertos = sum(1 for t in tentativas if t.correto is True)
     erros = sum(1 for t in tentativas if t.correto is False)
     porcentagem = round((acertos / total_exercicios) * 100, 2) if total_exercicios else 0.0

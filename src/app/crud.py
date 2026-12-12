@@ -1,4 +1,5 @@
 from typing import Any, List, Optional, Type
+from datetime import datetime
 
 from pydantic import BaseModel
 from sqlalchemy import select
@@ -113,7 +114,12 @@ def atualizar_andamento(
             .distinct()
             .all()
         }
-        andamento.concluido = set(ids_da_licao).issubset(exercicios_corretos)
+        concluido_agora = set(ids_da_licao).issubset(exercicios_corretos)
+        andamento.concluido = concluido_agora
+        # Registra a data de conclusão quando a lição é concluída (especifica
+        # o campo data_conclusao). Usa datetime.now (não o obsoleto utcnow).
+        if concluido_agora and not andamento.data_conclusao:
+            andamento.data_conclusao = datetime.now()
     else:
         andamento.concluido = False
 
